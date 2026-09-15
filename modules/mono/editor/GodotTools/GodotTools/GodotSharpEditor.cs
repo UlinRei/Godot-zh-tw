@@ -632,6 +632,8 @@ namespace GodotTools
                 ["hint_string"] = $"{"View as List".TTR()},{"View as Tree".TTR()}",
             });
 
+            TryAutoSelectExternalEditor();
+
             OnSettingsChanged();
             _editorSettings.SettingsChanged += OnSettingsChanged;
 
@@ -652,6 +654,33 @@ namespace GodotTools
 
             GodotIdeManager = new GodotIdeManager();
             AddChild(GodotIdeManager);
+        }
+
+        private void TryAutoSelectExternalEditor()
+        {
+            var editor = _editorSettings.GetSetting(Settings.ExternalEditor).As<ExternalEditorId>();
+            if (editor != ExternalEditorId.None)
+            {
+                return;
+            }
+
+            // 尚未設定外部 IDE 時，自動選擇本機可用的 C# IDE。
+            if (RiderPathManager.TryInitializeIfNeeded(ExternalEditorId.Rider))
+            {
+                _editorSettings.SetSetting(Settings.ExternalEditor, Variant.From(ExternalEditorId.Rider));
+                return;
+            }
+
+            if (RiderPathManager.TryInitializeIfNeeded(ExternalEditorId.Fleet))
+            {
+                _editorSettings.SetSetting(Settings.ExternalEditor, Variant.From(ExternalEditorId.Fleet));
+                return;
+            }
+
+            if (VsCodeNames.Any(name => OS.PathWhich(name) is string path && File.Exists(path)))
+            {
+                _editorSettings.SetSetting(Settings.ExternalEditor, Variant.From(ExternalEditorId.VsCode));
+            }
         }
 
         public override void _DisablePlugin()

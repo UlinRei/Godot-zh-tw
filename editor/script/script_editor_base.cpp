@@ -538,6 +538,15 @@ void TextEditorBase::set_syntax_highlighter(Ref<EditorSyntaxHighlighter> p_highl
 	te->set_syntax_highlighter(p_highlighter);
 }
 
+void TextEditorBase::set_standard_syntax_highlighter() {
+	for (const Ref<EditorSyntaxHighlighter> &highlighter : highlighters) {
+		if (highlighter->_get_name() == TTR("Standard")) {
+			set_syntax_highlighter(highlighter);
+			return;
+		}
+	}
+}
+
 void TextEditorBase::set_edited_resource(const Ref<Resource> &p_res) {
 	ERR_FAIL_COND(edited_res.is_valid());
 	ERR_FAIL_COND(p_res.is_null());

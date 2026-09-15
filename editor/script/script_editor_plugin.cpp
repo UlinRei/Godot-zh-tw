@@ -2343,6 +2343,9 @@ bool ScriptEditor::edit(const Ref<Resource> &p_resource, int p_line, int p_col, 
 				highlighter_set = true;
 			}
 		}
+		if (!highlighter_set && scr.is_valid()) {
+			teb->set_standard_syntax_highlighter();
+		}
 
 		teb->set_tooltip_request_func(callable_mp(this, &ScriptEditor::_get_debug_tooltip));
 
