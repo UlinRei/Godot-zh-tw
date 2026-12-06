@@ -43,10 +43,14 @@ EditorPlugin 使用獨立的 `editor_plugins` 翻譯網域。引擎會將專案�
 - 穩定自訂分支：`main`
 - 功能開發分支：依內容建立 `agent/<description>` 分支
 - 自訂功能起始提交：`d774cfcfea`
-- 目前原始碼：`O:\Github Repositories\GodotSource`
+- 原始碼實體路徑（依裝置分別記錄）：
+  - 裝置 A（Ulin）：`O:\Github Repositories\GodotSource`
+  - 裝置 B（ASUS）：`G:\Github Repository\Godot-zh-tw`
 - 可攜式定位：目前專案上層的 `GodotSource` 或 `Godot-zh-tw`，或 `origin` 指向上述自訂倉庫的工作目錄
 - 插件翻譯驗證專案：同層的 `godot-card-game`；倉庫為 `https://github.com/UlinRei/godot-card-game.git`
-- 部署目錄：`G:\Desktop\Godot`
+- 測試部署目錄（依裝置分別記錄）：
+  - 裝置 A（Ulin）：`G:\Desktop\Godot`
+  - 裝置 B（ASUS）：`C:\Users\ASUS\Desktop\Godot`
 
 本機實體路徑只用於記錄目前環境。換裝置時應優先使用相對位置與 Git remote 識別倉庫。
 
@@ -55,6 +59,9 @@ EditorPlugin 使用獨立的 `editor_plugins` 翻譯網域。引擎會將專案�
 目前建置保留 Mono、Vulkan、D3D12、GLES3、ANGLE 與 AccessKit 支援。
 
 ```powershell
+# Python 路徑依裝置而異：
+# 裝置 A：C:\Users\Ulin\AppData\Local\Programs\Python\Python313\python.exe
+# 裝置 B：C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe（需另將其 Scripts 目錄加入 PATH）
 $pythonExe = 'C:\Users\Ulin\AppData\Local\Programs\Python\Python313\python.exe'
 & $pythonExe -m SCons platform=windows target=editor arch=x86_64 module_mono_enabled=yes dev_build=no -j12
 & '.\bin\godot.windows.editor.x86_64.mono.console.exe' --headless --generate-mono-glue '.\modules\mono\glue'

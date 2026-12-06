@@ -9,7 +9,7 @@
 ## 倉庫定位
 
 - 此資料夾是 Godot `4.7.2-stable` 自訂引擎原始碼，不是 FAC 遊戲內容。
-- 上游 Git 倉庫識別為 `https://github.com/godotengine/godot.git`；目前本機實體路徑為 `O:\Github Repositories\GodotSource`。
+- 上游 Git 倉庫識別為 `https://github.com/godotengine/godot.git`；本機實體路徑依裝置分別記錄：裝置 A（Ulin）為 `O:\Github Repositories\GodotSource`，裝置 B（ASUS）為 `G:\Github Repository\Godot-zh-tw`；測試部署目錄分別為 `G:\Desktop\Godot` 與 `C:\Users\ASUS\Desktop\Godot`，完整清單見 `GodotCustomBuild.md`。
 - 不得只依賴磁碟代號定位。換裝置時依序使用：目前專案上層的 `GodotSource`、Git remote 為 `https://github.com/godotengine/godot.git` 且分支／標籤符合目前基準版本的倉庫、最後才採用本文件記錄的實體路徑。
 - 目前插件翻譯驗證專案的實體路徑為 `O:\Github Repositories\godot-card-game`，可攜式位置為引擎倉庫同層的 `godot-card-game`；該資料夾目前沒有 `.git`，不可虛構 GitHub remote。
 - 引擎修改、建置方式、翻譯及部署紀錄只寫入本資料夾，不得放入 `FAC-Pre/Docs/`。

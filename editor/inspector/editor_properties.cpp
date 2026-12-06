@@ -236,9 +236,9 @@ void EditorPropertyText::_text_changed(const String &p_string) {
 	}
 
 	if (string_name) {
-		emit_changed(get_edited_property(), StringName(p_string));
+		emit_changed(get_edited_property(), StringName(p_string), "", text->has_focus());
 	} else {
-		emit_changed(get_edited_property(), p_string);
+		emit_changed(get_edited_property(), p_string, "", text->has_focus());
 	}
 }
 
