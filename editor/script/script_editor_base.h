@@ -35,6 +35,7 @@
 
 class EditorSyntaxHighlighter;
 class MenuButton;
+class ScriptLanguage;
 class VSplitContainer;
 
 class ScriptEditorBase : public VBoxContainer {
@@ -185,7 +186,7 @@ protected:
 public:
 	virtual void add_syntax_highlighter(Ref<EditorSyntaxHighlighter> p_highlighter) override;
 	virtual void set_syntax_highlighter(Ref<EditorSyntaxHighlighter> p_highlighter);
-	void set_standard_syntax_highlighter();
+	void set_standard_syntax_highlighter(ScriptLanguage *p_script_language = nullptr);
 
 	virtual void set_edited_resource(const Ref<Resource> &p_res) override;
 

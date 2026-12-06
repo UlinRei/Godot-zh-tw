@@ -25746,7 +25746,7 @@ msgid ""
 "The size of the node's bounding rectangle, in the node's coordinate system. "
 "[Container] nodes update this property automatically."
 msgstr ""
-"該節點的邊界矩形的大小，使用該節點的坐標系。[Container] 節點會自動更新此屬性。"
+"該節點在自身座標系中的邊界矩形大小。[Container] 節點會自動更新此屬性。"
 
 msgid ""
 "Tells the parent [Container] nodes how they should resize and place the node "
@@ -106800,3 +106800,29 @@ msgid ""
 msgstr ""
 "將載入的 zip 存檔中檔的全部內容載入到記憶體中並返回它。\n"
 "必須在 [method open] 之後呼叫。"
+msgid "The maximum size of this Control's bounding rectangle. If set to a value greater than or equal to [code](0, 0)[/code], the node's bounding rectangle will never exceed this size. A value below [code](0, 0)[/code] means there is no maximum size."
+msgstr "此 Control 邊界矩形的最大尺寸。若設定為大於或等於 [code](0, 0)[/code] 的值，節點的邊界矩形就不會超過此尺寸。小於 [code](0, 0)[/code] 的值表示沒有最大尺寸。"
+
+msgid "If true, this container is marked as a region for accessibility. Use [member Control.accessibility_name] to give the region a descriptive name. Screen readers can navigate between regions using landmark navigation."
+msgstr "若為 true，此容器會標記為無障礙區域。使用 [member Control.accessibility_name] 為區域指定描述性名稱。螢幕閱讀器可以使用地標導覽在各區域之間移動。"
+
+msgid "If true, the label uses BBCode formatting."
+msgstr "若為 true，此標籤會使用 BBCode 格式。"
+
+msgid "When set to true, the progress bar indicates that something is happening with an animation, but does not show the fill percentage or value."
+msgstr "設為 true 時，進度條會以動畫表示正在處理某項工作，但不會顯示填滿百分比或數值。"
+
+msgid "If true, and [member min_value] is greater or equal to 0, [member value] will be represented exponentially rather than linearly."
+msgstr "若為 true，且 [member min_value] 大於或等於 0，[member value] 會以指數方式而非線性方式表示。"
+
+msgid "Page size. Used mainly for [ScrollBar]. A [ScrollBar]'s grabber length is the [ScrollBar]'s size multiplied by [member page] over the difference between [member min_value] and [member max_value]."
+msgstr "頁面大小。主要用於 [ScrollBar]。[ScrollBar] 的拖曳柄長度，是 [ScrollBar] 大小乘以 [member page]，再除以 [member min_value] 與 [member max_value] 的差值。"
+
+msgid "If greater than 0.0, [member value] will always be rounded to a multiple of this property's value above [member min_value]."
+msgstr "若大於 0.0，[member value] 將一律四捨五入至高於 [member min_value] 且為此屬性值倍數的數值。"
+
+msgid "Same as [member pivot_offset], but expressed as a uniform vector, where [code]Vector2(0, 0)[/code] is the top-left corner of this control, and [code]Vector2(1, 1)[/code] is its bottom-right corner. Set this property to [code]Vector2(0.5, 0.5)[/code] to pivot around this control's center."
+msgstr "與 [member pivot_offset] 相同，但以統一向量表示：[code]Vector2(0, 0)[/code] 是此控制項的左上角，[code]Vector2(1, 1)[/code] 是右下角。將此屬性設為 [code]Vector2(0.5, 0.5)[/code]，即可繞著此控制項的中心旋轉。"
+
+msgid "If [code]true[/code], this Control's children will use the value returned by [method get_combined_maximum_size] in their own size calculations."
+msgstr "若為 [code]true[/code]，此 Control 的子節點會在計算自身大小時，使用 [method get_combined_maximum_size] 傳回的值。"

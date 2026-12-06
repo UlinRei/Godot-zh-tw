@@ -2317,6 +2317,7 @@ bool ScriptEditor::edit(const Ref<Resource> &p_resource, int p_line, int p_col, 
 	if (TextEditorBase *teb = Object::cast_to<TextEditorBase>(seb)) {
 		// Syntax highlighting.
 		bool highlighter_set = false;
+		bool use_standard_highlighter = false;
 		for (int i = 0; i < syntax_highlighters.size(); i++) {
 			Ref<EditorSyntaxHighlighter> highlighter = syntax_highlighters[i]->_create();
 			if (highlighter.is_null()) {
@@ -2344,7 +2345,8 @@ bool ScriptEditor::edit(const Ref<Resource> &p_resource, int p_line, int p_col, 
 			}
 		}
 		if (!highlighter_set && scr.is_valid()) {
-			teb->set_standard_syntax_highlighter();
+			use_standard_highlighter = true;
+			teb->set_standard_syntax_highlighter(scr->get_language());
 		}
 
 		teb->set_tooltip_request_func(callable_mp(this, &ScriptEditor::_get_debug_tooltip));
@@ -2360,6 +2362,9 @@ bool ScriptEditor::edit(const Ref<Resource> &p_resource, int p_line, int p_col, 
 
 		if (script_editor_cache->has_section(p_resource->get_path())) {
 			teb->set_edit_state(script_editor_cache->get_value(p_resource->get_path(), "state"));
+			if (use_standard_highlighter) {
+				teb->set_standard_syntax_highlighter(scr->get_language());
+			}
 			if (ScriptTextEditor *ste = Object::cast_to<ScriptTextEditor>(teb)) {
 				ste->store_previous_state();
 			}
