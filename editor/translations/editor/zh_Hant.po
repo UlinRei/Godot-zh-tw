@@ -584,7 +584,7 @@ msgid "Submit Text"
 msgstr "提交字串"
 
 msgid "Duplicate Nodes"
-msgstr "複製節點"
+msgstr "創建節點副本"
 
 msgid "Delete Nodes"
 msgstr "刪除節點"
@@ -683,7 +683,7 @@ msgid "Insert Key Here"
 msgstr "在此插入關鍵影格"
 
 msgid "Duplicate Selected Key(s)"
-msgstr "重複所選關鍵影格"
+msgstr "創建所選關鍵影格副本"
 
 msgid "Cut Selected Key(s)"
 msgstr "剪下所選關鍵影格"
@@ -725,7 +725,7 @@ msgid "Scale Bezier Points"
 msgstr "縮放貝茲曲線控制點"
 
 msgid "Animation Duplicate Keys"
-msgstr "複製動畫關鍵影格"
+msgstr "創建動畫關鍵影格副本"
 
 msgid "Animation Cut Keys"
 msgstr "剪下動畫關鍵影格"
@@ -1287,7 +1287,7 @@ msgid "Animation '%s' already exists!"
 msgstr "動畫「%s」已經存在！"
 
 msgid "Duplicate Animation"
-msgstr "複製動畫"
+msgstr "創建動畫副本"
 
 msgid "Blend Next Changed"
 msgstr "已變更下一個混合"
@@ -1338,7 +1338,7 @@ msgid "Manage Animations..."
 msgstr "管理動畫..."
 
 msgid "Duplicate..."
-msgstr "複製..."
+msgstr "創建副本..."
 
 msgid "Rename..."
 msgstr "重新命名..."
@@ -1715,7 +1715,7 @@ msgid "Insert Key..."
 msgstr "插入關鍵影格…"
 
 msgid "Duplicate Key(s)"
-msgstr "複製關鍵影格"
+msgstr "創建關鍵影格副本"
 
 msgid "Cut Key(s)"
 msgstr "剪下關鍵影格"
@@ -2072,7 +2072,7 @@ msgid "Make Easing Selection..."
 msgstr "建立緩動選擇…"
 
 msgid "Duplicate Selected Keys"
-msgstr "複製所選關鍵影格"
+msgstr "創建所選關鍵影格副本"
 
 msgid "Cut Selected Keys"
 msgstr "剪下所選關鍵影格"
@@ -2715,7 +2715,7 @@ msgid "Delete Audio Bus"
 msgstr "刪除音訊匯流排"
 
 msgid "Duplicate Audio Bus"
-msgstr "重複音訊匯流排"
+msgstr "創建音訊匯流排副本"
 
 msgid "Reset Bus Volume"
 msgstr "重設匯流排音量"
@@ -3845,7 +3845,7 @@ msgid "Default (Reset)"
 msgstr "預設值（重設）"
 
 msgid "Move/Duplicate To..."
-msgstr "移動/複製到..."
+msgstr "移動／創建副本到..."
 
 msgid "Add to Favorites"
 msgstr "新增到我的最愛"
@@ -4278,7 +4278,7 @@ msgid "Move Nodes in Parent"
 msgstr "更改多個節點順序"
 
 msgid "Duplicate Node(s)"
-msgstr "重複節點"
+msgstr "創建節點副本"
 
 msgid "Can't reparent nodes in inherited scenes, order of nodes can't change."
 msgstr "無法重新設定繼承場景節點的父節點，節點順序無法改變。"
@@ -6773,11 +6773,11 @@ msgid "Pin Bottom Panel Switching"
 msgstr "固定底部面板切換"
 
 msgid "Move/Duplicate: %s"
-msgstr "移動／重複：%s"
+msgstr "移動／創建副本：%s"
 
 msgid "Move/Duplicate %d Item"
 msgid_plural "Move/Duplicate %d Items"
-msgstr[0] "移動／重複 %d 個項目"
+msgstr[0] "移動／創建副本 %d 個項目"
 
 msgid "Choose target directory:"
 msgstr "選擇目標目錄："
@@ -7680,7 +7680,7 @@ msgid "Select resources to make unique:"
 msgstr "選擇要設為獨立的資源："
 
 msgid "Duplicate resources"
-msgstr "複製資源"
+msgstr "創建資源副本"
 
 msgid "New"
 msgstr "新增"
@@ -8019,7 +8019,7 @@ msgid "The following files failed extraction from package:"
 msgstr "下列檔案無法自套件解壓："
 
 msgid "Couldn't duplicate project (error %d)."
-msgstr "無法複製專案（錯誤 %d）。"
+msgstr "無法創建專案副本（錯誤 %d）。"
 
 msgid ""
 "Couldn't load project at '%s' (error %d). It may be missing or corrupted."
@@ -8041,7 +8041,7 @@ msgid "Install Project:"
 msgstr "安裝專案："
 
 msgid "Duplicate Project"
-msgstr "複製專案"
+msgstr "創建專案副本"
 
 msgid "Project Name:"
 msgstr "專案名稱："
@@ -14286,10 +14286,10 @@ msgid "Unfold All Lines"
 msgstr "展開所有行"
 
 msgid "Duplicate Selection"
-msgstr "重複選取"
+msgstr "創建選取內容副本"
 
 msgid "Duplicate Lines"
-msgstr "重複行"
+msgstr "創建行副本"
 
 msgid "Evaluate Selection"
 msgstr "評估選取內容"
@@ -16617,7 +16617,7 @@ msgid "Edit Preview Parameter: %s"
 msgstr "編輯預覽參數：%s"
 
 msgid "Duplicate VisualShader Node(s)"
-msgstr "複製 Visual Shader 節點"
+msgstr "創建 Visual Shader 節點副本"
 
 msgid "Paste VisualShader Node(s)"
 msgstr "貼上 Visual Shader 節點"
@@ -21778,3 +21778,432 @@ msgstr "拖曳以調整大小"
 
 msgid "STRETCH_TILE mode is not supported for an AtlasTexture with non-zero margin."
 msgstr "STRETCH_TILE 模式不支援具有非零邊距的 AtlasTexture。"
+
+msgid "Open in Finder"
+msgstr "在 Finder 中開啟"
+
+msgid "Show in Finder"
+msgstr "在 Finder 中顯示"
+
+msgid "Open in File Explorer"
+msgstr "在檔案總管中開啟"
+
+msgid "Show in File Explorer"
+msgstr "在檔案總管中顯示"
+
+msgid "Particle trails are only available when using the Forward+ or Mobile renderer."
+msgstr "粒子拖尾僅在使用 Forward+ 或 Mobile 渲染器時可用。"
+
+msgid "MeshInstance2D requires a Mesh to render anything. Please add a mesh resource for it!"
+msgstr "MeshInstance2D 需要 Mesh 才能渲染任何內容。請為它新增網格資源！"
+
+msgid "This bone lacks a proper REST pose. Go to the Skeleton2D node and set one."
+msgstr "此骨骼缺少正確的 REST 姿勢。請前往 Skeleton2D 節點進行設定。"
+
+msgid "Decals are only available when using the Forward+ or Mobile renderer."
+msgstr "貼花僅在使用 Forward+ 或 Mobile 渲染器時可用。"
+
+msgid "Particle sub-emitters are only available when using the Forward+ or Mobile renderer."
+msgstr "粒子子發射器僅在使用 Forward+ 或 Mobile 渲染器時可用。"
+
+msgid "Detecting settings with no target set! IterateIK3D must have a target to work."
+msgstr "偵測到設定未指定目標！IterateIK3D 必須有目標才能運作。"
+
+msgid "Projector texture is not supported for area lights. Use the area_texture field instead."
+msgstr "區域光不支援投影紋理。請改用 area_texture 欄位。"
+
+msgid "Rendering textured area lights is not implemented in the Compatibility rendering mode."
+msgstr "Compatibility 渲染模式尚未實作帶紋理的區域光渲染。"
+
+msgid "Rendering area light shadows does not work in the Compatibility rendering mode."
+msgstr "Compatibility 渲染模式不支援區域光陰影渲染。"
+
+msgid "MeshInstance3D requires a Mesh to render anything. Please add a mesh resource for it!"
+msgstr "MeshInstance3D 需要 Mesh 才能渲染任何內容。請為它新增網格資源！"
+
+msgid "Detecting settings with no Path3D set! SplineIK3D must have a Path3D to work."
+msgstr "偵測到設定未指定 Path3D！SplineIK3D 必須有 Path3D 才能運作。"
+
+msgid "Detecting settings with no target set! TwoBoneIK3D must have a target to work."
+msgstr "偵測到設定未指定目標！TwoBoneIK3D 必須有目標才能運作。"
+
+msgid "Detecting settings with no pole target set! TwoBoneIK3D must have a pole target to work."
+msgstr "偵測到設定未指定極點目標！TwoBoneIK3D 必須有極點目標才能運作。"
+
+msgid "GeometryInstance3D transparency is only available when using the Forward+ renderer."
+msgstr "GeometryInstance3D 透明度僅在使用 Forward+ 渲染器時可用。"
+
+msgid "GeometryInstance3D visibility range transparency fade is only available when using the Forward+ renderer."
+msgstr "GeometryInstance3D 可見範圍透明度淡出僅在使用 Forward+ 渲染器時可用。"
+
+msgid "Changing the scale on the XROrigin3D node is not supported. Change the World Scale instead."
+msgstr "不支援變更 XROrigin3D 節點的縮放。請改為變更 World Scale。"
+
+msgid "Animation '%s' not found."
+msgstr "找不到動畫 '%s'。"
+
+msgid "Nothing connected to output."
+msgstr "沒有任何項目連接到輸出。"
+
+msgid "Nothing connected to input %d."
+msgstr "沒有任何項目連接到輸入 %d。"
+
+msgid "The AnimationTree is inactive.\nActivate it in the inspector to enable playback; check node warnings if activation fails."
+msgstr "AnimationTree 未啟用。\n請在 Inspector 中啟用以開始播放；若啟用失敗，請檢查節點警告。"
+
+msgid "The AnimationTree node (or one of its ancestors) has its process mode set to Disabled.\nChange the process mode in the inspector to allow playback."
+msgstr "AnimationTree 節點（或其祖先節點）的處理模式設為 Disabled。\n請在 Inspector 中變更處理模式以允許播放。"
+
+msgid "Code completion list:"
+msgstr "程式碼補全清單："
+
+msgid "New Code Region"
+msgstr "新增程式碼區域"
+
+msgid "Pick a color from the screen."
+msgstr "從螢幕挑選顏色。"
+
+msgid "Pick a color from the application window."
+msgstr "從應用程式視窗挑選顏色。"
+
+msgid "Alpha"
+msgstr "Alpha"
+
+msgid "Intensity"
+msgstr "強度"
+
+msgid "Expr"
+msgstr "運算式"
+
+msgid "Hex"
+msgstr "十六進位"
+
+msgid "Enter a hex code (\"#ff0000\") or named color (\"red\")."
+msgstr "輸入十六進位碼（\"#ff0000\"）或顏色名稱（\"red\"）。"
+
+msgid "Load Color Palette"
+msgstr "載入調色盤"
+
+msgid "Save Color Palette"
+msgstr "儲存調色盤"
+
+msgid "Save the current color palette to reuse later."
+msgstr "儲存目前的調色盤以供日後重複使用。"
+
+msgid "Save the current color palette as a new to reuse later."
+msgstr "將目前的調色盤另存為新調色盤，以供日後重複使用。"
+
+msgid "Clear the currently loaded color palettes in the picker."
+msgstr "清除挑選器中目前載入的調色盤。"
+
+msgid "Select a picker shape."
+msgstr "選擇挑選器形狀。"
+
+msgid "Select a picker mode."
+msgstr "選擇挑選器模式。"
+
+msgid "Colorized Sliders"
+msgstr "彩色滑桿"
+
+msgid "Hexadecimal Values"
+msgstr "十六進位值"
+
+msgid "Hex code or named color"
+msgstr "十六進位碼或顏色名稱"
+
+msgid "Copy the color value."
+msgstr "複製顏色值。"
+
+msgid "Copy Color"
+msgstr "複製顏色"
+
+msgid "Swatches"
+msgstr "色票"
+
+msgid "Show all options available."
+msgstr "顯示所有可用選項。"
+
+msgid "Recent Colors"
+msgstr "最近使用的顏色"
+
+msgid "Add current color as a preset."
+msgstr "將目前顏色加入預設。"
+
+msgid "Screen Recording permission missing!"
+msgstr "缺少螢幕錄製權限！"
+
+msgid "Screen Recording permission is required to pick colors from the other application windows.\nClick here to request access..."
+msgstr "需要螢幕錄製權限，才能從其他應用程式視窗挑選顏色。\n點擊此處要求存取權限..."
+
+msgid "Color: %s\nLMB: Apply color"
+msgstr "顏色：%s\n左鍵：套用顏色"
+
+msgid "Color: %s\nLMB: Apply color\nRMB: Remove preset"
+msgstr "顏色：%s\n左鍵：套用顏色\n右鍵：移除預設"
+
+msgid "Color: %s"
+msgstr "顏色：%s"
+
+msgid "HSV Rectangle"
+msgstr "HSV 矩形"
+
+msgid "OK HS Rectangle"
+msgstr "OK HS 矩形"
+
+msgid "OK HL Rectangle"
+msgstr "OK HL 矩形"
+
+msgid "HSV Wheel"
+msgstr "HSV 色輪"
+
+msgid "VHS Circle"
+msgstr "VHS 圓形"
+
+msgid "OKHSL Circle"
+msgstr "OKHSL 圓形"
+
+msgid "Alert!"
+msgstr "警告！"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "File \"%s\" already exists.\nDo you want to overwrite it?"
+msgstr "檔案 \"%s\" 已存在。\n要覆寫嗎？"
+
+msgid "Select Current Folder"
+msgstr "選取目前資料夾"
+
+msgid "Select This Folder"
+msgstr "選取此資料夾"
+
+msgid "Show Package Contents"
+msgstr "顯示套件內容"
+
+msgid "You don't have permission to access contents of this folder."
+msgstr "你沒有存取此資料夾內容的權限。"
+
+msgid "All Recognized"
+msgstr "所有可辨識的檔案"
+
+msgid "Open a File"
+msgstr "開啟檔案"
+
+msgid "Open File(s)"
+msgstr "開啟檔案"
+
+msgid "Open a Directory"
+msgstr "開啟目錄"
+
+msgid "Open a File or Directory"
+msgstr "開啟檔案或目錄"
+
+msgid "Save a File"
+msgstr "儲存檔案"
+
+msgid "Go to previous folder."
+msgstr "前往上一個資料夾。"
+
+msgid "Go to next folder."
+msgstr "前往下一個資料夾。"
+
+msgid "Go to parent folder."
+msgstr "前往上層資料夾。"
+
+msgid "Drive"
+msgstr "磁碟機"
+
+msgid "Refresh files."
+msgstr "重新整理檔案。"
+
+msgid "(Un)favorite current folder."
+msgstr "加入／移除目前資料夾的我的最愛。"
+
+msgid "Create a new folder."
+msgstr "建立新資料夾。"
+
+msgid "Directories & Files:"
+msgstr "目錄與檔案："
+
+msgid "Toggle the visibility of hidden files."
+msgstr "切換隱藏檔案的顯示。"
+
+msgid "Toggle the visibility of the filter for file names."
+msgstr "切換檔名篩選欄的顯示。"
+
+msgid "Sort files"
+msgstr "排序檔案"
+
+msgid "Sort by Modified Time (Newest First)"
+msgstr "依修改時間排序（最新優先）"
+
+msgid "Sort by Modified Time (Oldest First)"
+msgstr "依修改時間排序（最舊優先）"
+
+msgid "Filter:"
+msgstr "篩選："
+
+msgid "Filename Filter:"
+msgstr "檔名篩選："
+
+msgid "Delete the selected file?\nDepending on your filesystem configuration, the files will either be moved to the system trash or deleted permanently."
+msgstr "要刪除所選檔案嗎？\n依檔案系統設定而定，檔案會被移至系統垃圾桶或永久刪除。"
+
+msgid "Could not create folder."
+msgstr "無法建立資料夾。"
+
+msgid "Invalid extension, or empty filename."
+msgstr "副檔名無效，或檔名為空。"
+
+msgid "connection to %s (%s) port %d"
+msgstr "連線至 %s（%s）連接埠 %d"
+
+msgid "connection from %s (%s) port %d"
+msgstr "來自 %s（%s）的連線，連接埠 %d"
+
+msgid "Toggle the visual grid."
+msgstr "切換視覺格線。"
+
+msgid "Toggle snapping to the grid."
+msgstr "切換格線吸附。"
+
+msgid "Change the snapping distance."
+msgstr "變更吸附距離。"
+
+msgid "Toggle the graph minimap."
+msgstr "切換圖形縮圖。"
+
+msgid "Automatically arrange selected nodes."
+msgstr "自動排列所選節點。"
+
+msgid "graph node %s (%s)"
+msgstr "圖形節點 %s（%s）"
+
+msgid "slot %d of %d"
+msgstr "第 %d 個插槽，共 %d 個"
+
+msgid "input port, type: %s"
+msgstr "輸入連接埠，類型：%s"
+
+msgid "input port, type: %d"
+msgstr "輸入連接埠，類型：%d"
+
+msgid "no connections"
+msgstr "沒有連線"
+
+msgid "output port, type: %s"
+msgstr "輸出連接埠，類型：%s"
+
+msgid "output port, type: %d"
+msgstr "輸出連接埠，類型：%d"
+
+msgid "currently selecting target port"
+msgstr "目前正在選取目標連接埠"
+
+msgid "has %d slots"
+msgstr "有 %d 個插槽"
+
+msgid "Edit Input Port Connection"
+msgstr "編輯輸入連接埠連線"
+
+msgid "Edit Output Port Connection"
+msgstr "編輯輸出連接埠連線"
+
+msgid ", in slot %d of graph node %s (%s)"
+msgstr "，位於圖形節點 %s（%s）的第 %d 個插槽"
+
+msgid "Same as Layout Direction"
+msgstr "與版面配置方向相同"
+
+msgid "Auto-Detect Direction"
+msgstr "自動偵測方向"
+
+msgid "Left-to-Right"
+msgstr "由左至右"
+
+msgid "Right-to-Left"
+msgstr "由右至左"
+
+msgid "Left-to-Right Mark (LRM)"
+msgstr "由左至右標記（LRM）"
+
+msgid "Right-to-Left Mark (RLM)"
+msgstr "由右至左標記（RLM）"
+
+msgid "Start of Left-to-Right Embedding (LRE)"
+msgstr "由左至右嵌入開始（LRE）"
+
+msgid "Start of Right-to-Left Embedding (RLE)"
+msgstr "由右至左嵌入開始（RLE）"
+
+msgid "Start of Left-to-Right Override (LRO)"
+msgstr "由左至右覆寫開始（LRO）"
+
+msgid "Start of Right-to-Left Override (RLO)"
+msgstr "由右至左覆寫開始（RLO）"
+
+msgid "Pop Direction Formatting (PDF)"
+msgstr "結束方向格式（PDF）"
+
+msgid "Arabic Letter Mark (ALM)"
+msgstr "阿拉伯字母標記（ALM）"
+
+msgid "Left-to-Right Isolate (LRI)"
+msgstr "由左至右隔離（LRI）"
+
+msgid "Right-to-Left Isolate (RLI)"
+msgstr "由右至左隔離（RLI）"
+
+msgid "First Strong Isolate (FSI)"
+msgstr "首個強方向隔離（FSI）"
+
+msgid "Pop Direction Isolate (PDI)"
+msgstr "結束方向隔離（PDI）"
+
+msgid "Zero-Width Joiner (ZWJ)"
+msgstr "零寬連字符（ZWJ）"
+
+msgid "Zero-Width Non-Joiner (ZWNJ)"
+msgstr "零寬非連字符（ZWNJ）"
+
+msgid "Word Joiner (WJ)"
+msgstr "單詞連接符（WJ）"
+
+msgid "Soft Hyphen (SHY)"
+msgstr "軟連字號（SHY）"
+
+msgid "Text Writing Direction"
+msgstr "文字書寫方向"
+
+msgid "Display Control Characters"
+msgstr "顯示控制字元"
+
+msgid "Insert Control Character"
+msgstr "插入控制字元"
+
+msgid "(Other)"
+msgstr "（其他）"
+
+msgid "Close Dialog"
+msgstr "關閉對話框"
+
+msgid "Show in File Manager"
+msgstr "在檔案管理員中顯示"
+
+msgid "Example: %s"
+msgstr "範例：%s"
+
+msgid "%d item"
+msgstr "%d 個項目"
+
+msgid "Unable to pass a multiview texture sampler as a parameter to a custom function. Consider sampling it in the main function and then passing the vector result to the custom function."
+msgstr "無法將多視圖紋理取樣器作為參數傳給自訂函式。請考慮在主函式中取樣，再將向量結果傳給自訂函式。"
+
+msgid "Unable to pass RADIANCE texture sampler as a parameter to a custom function. Consider sampling it in the main function and then passing the vector result to the custom function."
+msgstr "無法將 RADIANCE 紋理取樣器作為參數傳給自訂函式。請考慮在主函式中取樣，再將向量結果傳給自訂函式。"
+
+msgid "'hint_screen_texture' is not supported in '%s' shaders."
+msgstr "'%s' 著色器不支援 'hint_screen_texture'。"
+
+msgid "'hint_blit_source' is not supported in '%s' shaders."
+msgstr "'%s' 著色器不支援 'hint_blit_source'。"

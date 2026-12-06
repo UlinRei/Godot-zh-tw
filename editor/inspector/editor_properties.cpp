@@ -218,7 +218,19 @@ void EditorPropertyText::_text_submitted(const String &p_string) {
 	}
 
 	if (text->has_focus()) {
-		_text_changed(p_string);
+		_commit_text(p_string);
+	}
+}
+
+bool EditorPropertyText::_is_deferred_commit() const {
+	// Settings are saved and applied on every change, so commit them only once editing is finished.
+	Object *edited = const_cast<EditorPropertyText *>(this)->get_edited_object();
+	return Object::cast_to<ProjectSettings>(edited) || Object::cast_to<EditorSettings>(edited);
+}
+
+void EditorPropertyText::_text_focus_exited() {
+	if (commit_pending) {
+		_commit_text(text->get_text());
 	}
 }
 
@@ -226,6 +238,20 @@ void EditorPropertyText::_text_changed(const String &p_string) {
 	if (updating) {
 		return;
 	}
+
+	if (_is_deferred_commit()) {
+		commit_pending = true;
+		return;
+	}
+
+	_commit_text(p_string);
+}
+
+void EditorPropertyText::_commit_text(const String &p_string) {
+	if (updating) {
+		return;
+	}
+	commit_pending = false;
 
 	// Set tooltip so that the full text is displayed in a tooltip if hovered.
 	// This is useful when using a narrow inspector, as the text can be trimmed otherwise.
@@ -243,6 +269,10 @@ void EditorPropertyText::_text_changed(const String &p_string) {
 }
 
 void EditorPropertyText::update_property() {
+	if (commit_pending && text->has_focus()) {
+		// Keep what is being typed until it is committed.
+		return;
+	}
 	String s = get_edited_property_value();
 	updating = true;
 	if (text->get_text() != s) {
@@ -297,6 +327,7 @@ EditorPropertyText::EditorPropertyText() {
 	add_focusable(text);
 	text->connect(SceneStringName(text_changed), callable_mp(this, &EditorPropertyText::_text_changed));
 	text->connect(SceneStringName(text_submitted), callable_mp(this, &EditorPropertyText::_text_submitted));
+	text->connect(SceneStringName(focus_exited), callable_mp(this, &EditorPropertyText::_text_focus_exited));
 }
 
 ///////////////////// MULTILINE TEXT /////////////////////////
@@ -306,17 +337,47 @@ void EditorPropertyMultilineText::_set_read_only(bool p_read_only) {
 	open_big_text->set_disabled(p_read_only);
 }
 
+bool EditorPropertyMultilineText::_is_deferred_commit() const {
+	// Settings are saved and applied on every change, so commit them only once editing is finished.
+	Object *edited = const_cast<EditorPropertyMultilineText *>(this)->get_edited_object();
+	return Object::cast_to<ProjectSettings>(edited) || Object::cast_to<EditorSettings>(edited);
+}
+
+void EditorPropertyMultilineText::_commit_text(const String &p_string) {
+	commit_pending = false;
+	emit_changed(get_edited_property(), p_string, "", true);
+}
+
+void EditorPropertyMultilineText::_text_focus_exited() {
+	if (!commit_pending) {
+		return;
+	}
+	// Keep the editor with focus (small or big) from being overwritten before the commit finishes.
+	if (big_text && big_text->is_visible_in_tree() && big_text->has_focus()) {
+		return;
+	}
+	_commit_text(text->get_text());
+}
+
 void EditorPropertyMultilineText::_big_text_changed() {
 	text->set_text(big_text->get_text());
 	// Set tooltip so that the full text is displayed in a tooltip if hovered.
 	// This is useful when using a narrow inspector, as the text can be trimmed otherwise.
 	text->set_tooltip_text(get_tooltip_string(big_text->get_text()));
-	emit_changed(get_edited_property(), big_text->get_text(), "", true);
+	if (_is_deferred_commit()) {
+		commit_pending = true;
+		return;
+	}
+	_commit_text(big_text->get_text());
 }
 
 void EditorPropertyMultilineText::_text_changed() {
 	text->set_tooltip_text(get_tooltip_string(text->get_text()));
-	emit_changed(get_edited_property(), text->get_text(), "", true);
+	if (_is_deferred_commit()) {
+		commit_pending = true;
+		return;
+	}
+	_commit_text(text->get_text());
 }
 
 void EditorPropertyMultilineText::_open_big_text() {
@@ -326,6 +387,7 @@ void EditorPropertyMultilineText::_open_big_text() {
 			big_text->set_syntax_highlighter(text->get_syntax_highlighter());
 		}
 		big_text->connect(SceneStringName(text_changed), callable_mp(this, &EditorPropertyMultilineText::_big_text_changed));
+		big_text->connect(SceneStringName(focus_exited), callable_mp(this, &EditorPropertyMultilineText::_text_focus_exited));
 		big_text->set_line_wrapping_mode(wrap_lines
 						? TextEdit::LineWrappingMode::LINE_WRAPPING_BOUNDARY
 						: TextEdit::LineWrappingMode::LINE_WRAPPING_NONE);
@@ -343,9 +405,17 @@ void EditorPropertyMultilineText::_open_big_text() {
 }
 
 void EditorPropertyMultilineText::update_property() {
+	if (commit_pending) {
+		// Keep what is being typed until it is committed.
+		return;
+	}
 	String t = get_edited_property_value();
 	if (text->get_text() != t) {
+		const int caret_line = text->get_caret_line();
+		const int caret_column = text->get_caret_column();
 		text->set_text(t);
+		text->set_caret_line(MIN(caret_line, text->get_line_count() - 1));
+		text->set_caret_column(caret_column);
 		text->set_tooltip_text(get_tooltip_string(t));
 		if (big_text && big_text->is_visible_in_tree()) {
 			big_text->set_text(t);
@@ -428,6 +498,7 @@ EditorPropertyMultilineText::EditorPropertyMultilineText(bool p_expression) :
 	set_bottom_editor(hb);
 	text = memnew(TextEdit);
 	text->connect(SceneStringName(text_changed), callable_mp(this, &EditorPropertyMultilineText::_text_changed));
+	text->connect(SceneStringName(focus_exited), callable_mp(this, &EditorPropertyMultilineText::_text_focus_exited));
 	text->set_line_wrapping_mode(TextEdit::LineWrappingMode::LINE_WRAPPING_BOUNDARY);
 	add_focusable(text);
 	hb->add_child(text);

@@ -99,8 +99,12 @@ class EditorPropertyText : public EditorProperty {
 	bool monospaced = false;
 	bool updating = false;
 	bool string_name = false;
+	bool commit_pending = false;
 	void _text_changed(const String &p_string);
 	void _text_submitted(const String &p_string);
+	void _text_focus_exited();
+	void _commit_text(const String &p_string);
+	bool _is_deferred_commit() const;
 	void _update_theme();
 
 protected:
@@ -129,9 +133,13 @@ class EditorPropertyMultilineText : public EditorProperty {
 	bool expression = false;
 	bool monospaced = false;
 	bool wrap_lines = true;
+	bool commit_pending = false;
 
 	void _big_text_changed();
 	void _text_changed();
+	void _commit_text(const String &p_string);
+	void _text_focus_exited();
+	bool _is_deferred_commit() const;
 	void _open_big_text();
 	void _update_theme();
 
