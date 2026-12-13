@@ -12370,3 +12370,16 @@ msgstr "軸心比例"
 
 msgid "Visual Only"
 msgstr "僅視覺"
+
+msgid "Include Scripts Content"
+msgstr "包含腳本內容"
+
+msgid "Include Debug Symbols"
+msgstr "包含除錯符號"
+
+msgid "Embed Build Outputs"
+msgstr "內嵌建置輸出"
+
+msgid "Android Use Linux Bionic"
+msgstr "Android 使用 Linux Bionic"
+
