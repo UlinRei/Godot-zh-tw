@@ -2223,13 +2223,35 @@ bool ScriptEditor::edit(const Ref<Resource> &p_resource, int p_line, int p_col, 
 		return false;
 	}
 
+	// 勾選外部編輯器但未指定執行路徑時，沿用 .NET 設定的外部編輯器（如 Rider）開啟；.NET 也未設定則維持內建編輯器。
+	if (!use_external_editor && scr.is_valid() && !scr->is_built_in() &&
+			bool(EDITOR_GET("text_editor/external/use_external_editor")) &&
+			String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty() &&
+			!EditorNode::get_singleton()->is_changing_scene() &&
+			p_resource->get_path().is_resource_file()) {
+		for (int i = 0; i < ScriptServer::get_language_count(); i++) {
+			ScriptLanguage *lang = ScriptServer::get_language(i);
+			if (lang->get_name() == "C#" && lang->overrides_external_editor()) {
+				if (lang->open_in_external_editor(scr, p_line >= 0 ? p_line : 0, p_col) == OK) {
+					return false;
+				}
+				break;
+			}
+		}
+	}
+
 	if (use_external_editor &&
 			(EditorDebuggerNode::get_singleton()->get_dump_stack_script() != p_resource || EditorDebuggerNode::get_singleton()->get_debug_with_external_editor()) &&
 			p_resource->get_path().is_resource_file()) {
 		if (ScriptEditorPlugin::open_in_external_editor(ProjectSettings::get_singleton()->globalize_path(p_resource->get_path()), p_line, p_col)) {
 			return false;
 		} else {
-			ERR_PRINT("Couldn't open external text editor, falling back to the internal editor. Review your `text_editor/external/` editor settings.");
+			// 只提示一次，避免外部編輯器設定不完整時每次開啟腳本都洗版。
+			static bool external_editor_warned = false;
+			if (!external_editor_warned) {
+				external_editor_warned = true;
+				WARN_PRINT("Couldn't open external text editor, falling back to the internal editor. Review your `text_editor/external/` editor settings.");
+			}
 		}
 	}
 
@@ -2744,7 +2766,8 @@ void ScriptEditor::_apply_editor_settings() {
 
 	members_overview_enabled = EDITOR_GET("text_editor/script_list/show_members_overview");
 	help_overview_enabled = EDITOR_GET("text_editor/help/show_help_index");
-	external_editor_active = EDITOR_GET("text_editor/external/use_external_editor");
+	// 未指定執行路徑時，即使勾選外部編輯器也維持使用內建編輯器。
+	external_editor_active = bool(EDITOR_GET("text_editor/external/use_external_editor")) && !String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty();
 	_update_members_overview_visibility();
 	_update_help_overview_visibility();
 

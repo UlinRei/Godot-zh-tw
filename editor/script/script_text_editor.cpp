@@ -1095,7 +1095,7 @@ static void _find_changed_scripts_for_external_editor(Node *p_base, Node *p_curr
 }
 
 void ScriptEditor::_update_modified_scripts_for_external_editor(Ref<Script> p_for_script) {
-	bool use_external_editor = bool(EDITOR_GET("text_editor/external/use_external_editor"));
+	bool use_external_editor = bool(EDITOR_GET("text_editor/external/use_external_editor")) && !String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty();
 
 	ERR_FAIL_NULL(get_tree());
 

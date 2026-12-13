@@ -3320,7 +3320,7 @@ void EditorNode::_edit_current(bool p_skip_foreign, bool p_skip_inspector_update
 			if (current_script) {
 				if (!changing_scene) {
 					// Only update main editor screen if using in-engine editor.
-					if (current_script->is_built_in() || (!bool(EDITOR_GET("text_editor/external/use_external_editor")) && !current_script->get_language()->overrides_external_editor())) {
+					if (current_script->is_built_in() || ((!bool(EDITOR_GET("text_editor/external/use_external_editor")) || String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty()) && !current_script->get_language()->overrides_external_editor())) {
 						editor_main_screen->select(plugin_index);
 					}
 
