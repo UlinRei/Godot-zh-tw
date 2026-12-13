@@ -24196,3 +24196,188 @@ msgstr "選用編輯器內建的字體。字體檔會複製進專案（res://fon
 msgid "Couldn't create the default theme file in the project."
 msgstr "無法在專案中建立預設 Theme 檔案。"
 
+
+msgctxt "GDScript Error"
+msgid "Invalid call. Nonexistent function '%s' in base '%s'."
+msgstr "無效的呼叫：在「%2$s」中找不到函式「%1$s」。→ 修正：檢查函式名稱拼字；若是自訂函式，確認該物件掛的腳本有定義它。也可能是變數指到了別的物件（例如被其他腳本覆蓋），請印出該物件確認。"
+
+msgctxt "GDScript Error"
+msgid "Invalid call. Nonexistent %s."
+msgstr "無效的呼叫：找不到%s。"
+
+msgctxt "GDScript Error"
+msgid "Invalid call %s: %s"
+msgstr "無效的呼叫%s：%s"
+
+msgctxt "GDScript Error"
+msgid "Invalid type in %s. The Object-derived class of argument %d (%s) is not a subclass of the expected argument class."
+msgstr "%1$s 的型別無效：第 %2$d 個引數（%3$s）不是預期引數類別的子類別。→ 修正：傳入正確類型的物件。"
+
+msgctxt "GDScript Error"
+msgid "Invalid type in %s. The array of argument %d (%s) does not have the same element type as the expected typed array argument."
+msgstr "%1$s 的型別無效：第 %2$d 個引數（%3$s）的元素型別與預期的型別化陣列不同。"
+
+msgctxt "GDScript Error"
+msgid "Invalid type in %s. Cannot convert argument %d from %s to %s."
+msgstr "%1$s 的型別無效：無法把第 %2$d 個引數從 %3$s 轉換為 %4$s。→ 修正：傳入相符型別的值，或先自行轉型。"
+
+msgctxt "GDScript Error"
+msgid "Invalid call to %s. Expected %d argument(s)."
+msgstr "呼叫 %1$s 無效：預期 %2$d 個引數。→ 修正：檢查傳入的引數數量。"
+
+msgctxt "GDScript Error"
+msgid "Attempt to call %s on a null instance."
+msgstr "嘗試對 null 實例呼叫 %s。→ 修正：該變數尚未指定物件；確認節點路徑正確、物件已建立，並在使用前檢查 is_instance_valid()。"
+
+msgctxt "GDScript Error"
+msgid "Attempt to call %s on a const instance."
+msgstr "嘗試對常數實例呼叫 %s。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call method '%s' on a null value."
+msgstr "無法對 null 值呼叫方法「%s」。→ 修正：該變數是 null；確認它已被指定（例如 @onready 變數、get_node 路徑是否正確），再呼叫方法。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call method '%s' on a previously freed instance."
+msgstr "無法對已釋放的實例呼叫方法「%s」。→ 修正：該物件已被 free()／queue_free()；使用前先用 is_instance_valid() 檢查，或不要保留已釋放物件的參考。"
+
+msgctxt "GDScript Error"
+msgid "Invalid operands '%s' and '%s' in operator '%s'."
+msgstr "運算子「%3$s」的運算元「%1$s」與「%2$s」無效。→ 修正：兩側型別不相容，請先轉型，例如 str()、int()、float()。"
+
+msgctxt "GDScript Error"
+msgid "Division by zero error in operator '%s'."
+msgstr "運算子「%s」發生除以零的錯誤。→ 修正：運算前先確認除數不為 0。"
+
+msgctxt "GDScript Error"
+msgid "Invalid access to property or key %s on a base object of type '%s'."
+msgstr "無法存取型別「%2$s」物件的屬性或鍵 %1$s。→ 修正：檢查屬性名稱拼字；若型別是 Nil，代表該變數是 null，請先確認它已被指定。"
+
+msgctxt "GDScript Error"
+msgid "Invalid access of index %s on a base object of type: '%s'."
+msgstr "無法對型別「%2$s」的物件使用索引 %1$s。→ 修正：確認物件型別支援索引（陣列、字典等）。"
+
+msgctxt "GDScript Error"
+msgid "Out of bounds get index %s (on base: '%s')"
+msgstr "讀取索引 %1$s 超出範圍（基底：「%2$s」）。→ 修正：存取前先檢查 size()，索引需介於 0 到 size()-1。"
+
+msgctxt "GDScript Error"
+msgid "Out of bounds set index %s (on base: '%s')"
+msgstr "寫入索引 %1$s 超出範圍（基底：「%2$s」）。→ 修正：寫入前先檢查 size()，或改用 append()。"
+
+msgctxt "GDScript Error"
+msgid "Invalid assignment of property or key %s with value of type '%s' on a base object of type '%s'."
+msgstr "無法對型別「%3$s」的物件，把型別「%2$s」的值指派給屬性或鍵 %1$s。→ 修正：檢查屬性是否存在，以及值的型別是否正確。"
+
+msgctxt "GDScript Error"
+msgid "Invalid assignment of index %s (on base: '%s') with value of type '%s'."
+msgstr "無法把型別「%3$s」的值指派給索引 %1$s（基底：「%2$s」）。→ 修正：確認值的型別與容器的元素型別相符。"
+
+msgctxt "GDScript Error"
+msgid "Invalid assignment on read-only value (on base: '%s')."
+msgstr "無法對唯讀的值進行指派（基底：「%s」）。"
+
+msgctxt "GDScript Error"
+msgid "Cannot set value into property \"%s\" (on base \"%s\") because it is read-only."
+msgstr "無法寫入屬性「%1$s」（基底「%2$s」），因為它是唯讀的。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign value of type '%s' to a variable of type '%s'."
+msgstr "嘗試把型別「%1$s」的值指派給型別「%2$s」的變數。→ 修正：改用相符型別的值，或先轉型。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign a non-object value to a variable of type '%s'."
+msgstr "嘗試把非物件的值指派給型別「%s」的變數。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign invalid previously freed instance."
+msgstr "嘗試指派已被釋放的實例。→ 修正：使用前先用 is_instance_valid() 檢查。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign a value of type \"%s\" to a variable of type \"Array[%s]\"."
+msgstr "嘗試把型別「%1$s」的值指派給型別「Array[%2$s]」的變數。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign an array of type \"%s\" to a variable of type \"Array[%s]\"."
+msgstr "嘗試把型別「%1$s」的陣列指派給型別「Array[%2$s]」的變數。→ 修正：確認陣列的元素型別一致。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign a value of type \"%s\" to a variable of type \"Dictionary[%s, %s]\"."
+msgstr "嘗試把型別「%1$s」的值指派給型別「Dictionary[%2$s, %3$s]」的變數。"
+
+msgctxt "GDScript Error"
+msgid "Trying to assign a dictionary of type \"%s\" to a variable of type \"Dictionary[%s, %s]\"."
+msgstr "嘗試把型別「%1$s」的字典指派給型別「Dictionary[%2$s, %3$s]」的變數。→ 修正：確認字典的鍵與值型別一致。"
+
+msgctxt "GDScript Error"
+msgid "Trying to cast a freed object."
+msgstr "嘗試轉型已釋放的物件。→ 修正：轉型前先用 is_instance_valid() 檢查。"
+
+msgctxt "GDScript Error"
+msgid "Invalid cast: could not convert value to '%s'."
+msgstr "無效的轉型：無法把值轉換為「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid cast: can't convert a non-object value to an object type."
+msgstr "無效的轉型：無法把非物件的值轉換為物件型別。"
+
+msgctxt "GDScript Error"
+msgid "Trying to return a value of type \"%s\" from a function whose return type is \"%s\"."
+msgstr "嘗試回傳型別「%1$s」的值，但函式的回傳型別是「%2$s」。→ 修正：回傳相符型別的值，或修改函式的回傳型別。"
+
+msgctxt "GDScript Error"
+msgid "Trying to get a return value of a method that returns \"void\""
+msgstr "嘗試取得回傳「void」的方法的回傳值。→ 修正：該方法沒有回傳值，不要把它指派給變數。"
+
+msgctxt "GDScript Error"
+msgid "Trying to call an async function without \"await\"."
+msgstr "嘗試在沒有「await」的情況下呼叫非同步函式。→ 修正：改寫成 await 函式名稱()。"
+
+msgctxt "GDScript Error"
+msgid "Attempted to free a RefCounted object."
+msgstr "嘗試手動釋放 RefCounted 物件。→ 修正：RefCounted 會自動釋放，不需要呼叫 free()。"
+
+msgctxt "GDScript Error"
+msgid "Attempted to free a locked object (calling or emitting)."
+msgstr "嘗試釋放正在呼叫或發出訊號中的物件。→ 修正：改用 queue_free()。"
+
+msgctxt "GDScript Error"
+msgid "Left operand of 'is' is a previously freed instance."
+msgstr "「is」左側的運算元是已釋放的實例。"
+
+msgctxt "GDScript Error"
+msgid "Trying to await on a freed object."
+msgstr "嘗試對已釋放的物件使用 await。"
+
+msgctxt "GDScript Error"
+msgid "Stack overflow. Check for infinite recursion in your script."
+msgstr "堆疊溢位。→ 修正：檢查腳本是否有無限遞迴（函式不斷呼叫自己）。"
+
+msgctxt "GDScript Error"
+msgid "Error connecting to signal: %s during await."
+msgstr "await 期間連接訊號失敗：%s。"
+
+msgctxt "GDScript Error"
+msgid "Error calling utility function \"%s()\": %s"
+msgstr "呼叫工具函式「%1$s()」時發生錯誤：%2$s"
+
+msgctxt "GDScript Error"
+msgid "Error calling GDScript utility function \"%s()\": %s"
+msgstr "呼叫 GDScript 工具函式「%1$s()」時發生錯誤：%2$s"
+
+msgctxt "GDScript Error"
+msgid "Node not found: \"%s\" (relative to \"%s\")."
+msgstr "找不到節點：「%1$s」（相對於「%2$s」）。→ 修正：檢查節點路徑與名稱（區分大小寫）；節點可能尚未加入場景樹，或名稱已更改。"
+
+msgctxt "GDScript Error"
+msgid "Internal error getting property: %s"
+msgstr "取得屬性時發生內部錯誤：%s"
+
+msgctxt "GDScript Error"
+msgid "Internal error setting property: %s"
+msgstr "設定屬性時發生內部錯誤：%s"
+
+msgctxt "GDScript Error"
+msgid "Error setting property '%s' with value of type %s."
+msgstr "設定屬性「%1$s」失敗，值的型別為 %2$s。"
+

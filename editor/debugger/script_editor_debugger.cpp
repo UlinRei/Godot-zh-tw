@@ -30,6 +30,10 @@
 
 #include "script_editor_debugger.h"
 
+#ifdef MODULE_GDSCRIPT_ENABLED
+#include "modules/gdscript/editor/gdscript_error_translator.h"
+#endif
+
 #include "core/config/project_settings.h"
 #include "core/debugger/debugger_marshalls.h"
 #include "core/debugger/remote_debugger.h"
@@ -344,7 +348,11 @@ Size2 ScriptEditorDebugger::get_minimum_size() const {
 void ScriptEditorDebugger::_thread_debug_enter(uint64_t p_thread_id) {
 	ERR_FAIL_COND(!threads_debugged.has(p_thread_id));
 	ThreadDebugged &td = threads_debugged[p_thread_id];
+#ifdef MODULE_GDSCRIPT_ENABLED
+	_set_reason_text(GDScriptErrorTranslator::translate(td.error), MESSAGE_ERROR);
+#else
 	_set_reason_text(td.error, MESSAGE_ERROR);
+#endif
 	emit_signal(SNAME("breaked"), true, td.can_debug, td.error, td.has_stackdump);
 	_mute_audio_on_break(true);
 	if (!td.error.is_empty() && EDITOR_GET("debugger/auto_switch_to_stack_trace")) {
@@ -682,7 +690,12 @@ void ScriptEditorDebugger::_msg_error(uint64_t p_thread_id, const Array &p_data)
 	}
 	// If we have a (custom) error message, use it as title, and add a C++ Error
 	// item with the original error condition.
+#ifdef MODULE_GDSCRIPT_ENABLED
+	// 依編輯器語言翻譯 GDScript 的錯誤訊息並附修正提示（找不到對應範本時維持原文）。
+	error_title += GDScriptErrorTranslator::translate(oe.error_descr.is_empty() ? oe.error : oe.error_descr);
+#else
 	error_title += oe.error_descr.is_empty() ? oe.error : oe.error_descr;
+#endif
 	error->set_text(1, error_title);
 	error->set_autowrap_mode(1, TextServer::AUTOWRAP_WORD_SMART);
 	error->set_autowrap_trim_flags(1, 0);

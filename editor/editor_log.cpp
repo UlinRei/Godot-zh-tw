@@ -30,6 +30,10 @@
 
 #include "editor_log.h"
 
+#ifdef MODULE_GDSCRIPT_ENABLED
+#include "modules/gdscript/editor/gdscript_error_translator.h"
+#endif
+
 #include "core/io/resource_loader.h"
 #include "core/object/callable_mp.h"
 #include "core/object/message_queue.h"
@@ -56,7 +60,11 @@ void EditorLog::_error_handler(void *p_self, const char *p_func, const char *p_f
 
 	String err_str;
 	if (p_errorexp && p_errorexp[0]) {
+#ifdef MODULE_GDSCRIPT_ENABLED
+		err_str = GDScriptErrorTranslator::translate(String::utf8(p_errorexp)).replace("[", "[lb]");
+#else
 		err_str = String::utf8(p_errorexp).replace("[", "[lb]");
+#endif
 	} else {
 		err_str = vformat("[url]%s:%d[/url] - %s", String::utf8(p_file).replace("[", "[lb]"), p_line, String::utf8(p_error).replace("[", "[lb]"));
 	}

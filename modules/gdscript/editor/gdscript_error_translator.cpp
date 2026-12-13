@@ -18,6 +18,7 @@ struct ErrorTemplate {
 
 const char *const ERROR_TEMPLATE_TEXTS[] = {
 #include "gdscript_error_templates.inc"
+#include "gdscript_runtime_error_templates.inc"
 };
 
 const LocalVector<ErrorTemplate> &_get_templates() {
