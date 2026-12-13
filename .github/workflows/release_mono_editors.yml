@@ -106,6 +106,7 @@ jobs:
         run: |
           Remove-Item bin/build_deps -Recurse -Force -ErrorAction SilentlyContinue
           Remove-Item bin/* -Include *.exp,*.lib,*.pdb -Force
+          Copy-Item thirdparty/font_library bin/Fonts -Recurse
 
       - name: Verify editor
         run: |
@@ -191,6 +192,7 @@ jobs:
           rm -rf ./bin/build_deps
           strip bin/godot.*
           chmod +x bin/godot.*
+          cp -r thirdparty/font_library bin/Fonts
 
       - name: Verify editor
         run: |

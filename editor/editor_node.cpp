@@ -3700,6 +3700,32 @@ void EditorNode::_menu_option_confirm(int p_option, bool p_confirmed) {
 			project_settings_editor->popup_project_settings();
 		} break;
 
+		case PROJECT_EDIT_DEFAULT_THEME: {
+			// 開啟專案預設 Theme；若尚未設定，先建立 res://default_theme.tres 並寫入 gui/theme/custom。
+			String theme_path = GLOBAL_GET("gui/theme/custom");
+			Ref<Theme> default_theme;
+			if (!theme_path.is_empty() && ResourceLoader::exists(theme_path)) {
+				default_theme = ResourceLoader::load(theme_path);
+			}
+			if (default_theme.is_null()) {
+				theme_path = "res://default_theme.tres";
+				if (ResourceLoader::exists(theme_path)) {
+					default_theme = ResourceLoader::load(theme_path);
+				} else {
+					default_theme.instantiate();
+					if (ResourceSaver::save(default_theme, theme_path) != OK) {
+						show_warning(TTR("Couldn't create the default theme file in the project."));
+						break;
+					}
+					EditorFileSystem::get_singleton()->update_file(theme_path);
+				}
+				ProjectSettings::get_singleton()->set_setting("gui/theme/custom", theme_path);
+				ProjectSettings::get_singleton()->save();
+			}
+			ERR_FAIL_COND(default_theme.is_null());
+			edit_resource(default_theme);
+		} break;
+
 		case PROJECT_FIND_IN_FILES: {
 			ScriptEditor::get_singleton()->open_find_in_files_dialog("");
 		} break;
@@ -8089,6 +8115,7 @@ void EditorNode::_build_project_menu() {
 	project_menu->clear(false);
 
 	project_menu->add_shortcut(ED_GET_SHORTCUT("editor/project_settings"), PROJECT_OPEN_SETTINGS);
+	project_menu->add_item(TTRC("Edit Project Default Theme..."), PROJECT_EDIT_DEFAULT_THEME);
 	project_menu->add_shortcut(ED_GET_SHORTCUT("editor/find_in_files"), PROJECT_FIND_IN_FILES);
 	project_menu->add_separator();
 

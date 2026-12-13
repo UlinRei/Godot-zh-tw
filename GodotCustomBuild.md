@@ -34,6 +34,16 @@ EditorPlugin 使用獨立的 `editor_plugins` 翻譯網域。引擎會將專案�
 - `Audio Buses` 使用「音訊匯流排」等台灣慣用詞。
 - Visual Studio、VS Code、VSCodium、MonoDevelop、Rider、Fleet、SSH、GDScript、Vulkan 等產品名、協定名與程式識別字維持原文。
 
+### 專案預設 Theme 與內建字體庫
+
+- `專案 → 編輯專案預設 Theme...`：開啟 `gui/theme/custom` 指定的 Theme；尚未設定時自動建立 `res://default_theme.tres` 並寫入專案設定。
+- 字體類資源的選取器（Inspector、Theme 覆寫、專案設定的 Custom Font 等）選單新增「內建字體庫」子選單。
+- 字體庫來源為 `thirdparty/font_library/`，部署時整個資料夾複製為執行檔旁的 `Fonts/`；字體不編進執行檔。
+- 選用字體時才把檔案複製到專案的 `res://fonts/` 並匯入，因此匯出遊戲只會包含實際用到的字體。
+- 字體與授權：源石黑體、源雲明體（TW，M／R／B）、Noto Sans／Serif TC、粉圓體 jf-openhuninn 2.1、俐方體 11 號 Cubic 11、霞鶩文楷 TC v1.530（Regular／Medium）；授權文字與清單見該資料夾的 `README.md`。
+- 附加／建立腳本對話框會記住上次使用的資料夾（專案中繼資料 `script_setup/last_script_dir`）。
+- GDScript 解析錯誤訊息依編輯器語言翻譯並附修正提示（`modules/gdscript/editor/gdscript_error_translator.*`，翻譯在 `GDScript Error` 語境）。
+
 ## 來源與定位
 
 - 自訂倉庫：`https://github.com/UlinRei/Godot-zh-tw.git`
@@ -78,6 +88,7 @@ Python、SCons、Visual Studio C++、.NET SDK 及 Godot Windows 建置依賴必�
 
 - `Godot_mono_win64.exe`
 - `Godot_mono_win64_console.exe`
+- `Fonts/`（由 `thirdparty/font_library/` 複製；字體庫變動時才需要重新同步）
 
 ## 驗證清單
 

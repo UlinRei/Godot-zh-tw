@@ -24183,3 +24183,16 @@ msgstr "至少一個"
 msgctxt "GDScript Error Arg"
 msgid "one"
 msgstr "一個"
+
+msgid "Edit Project Default Theme..."
+msgstr "編輯專案預設 Theme..."
+
+msgid "Built-in Font Library"
+msgstr "內建字體庫"
+
+msgid "Choose a font bundled with the editor. The font file is copied into the project (res://fonts/), so only the fonts you use are exported."
+msgstr "選用編輯器內建的字體。字體檔會複製進專案（res://fonts/），因此匯出時只會包含你實際使用的字體。"
+
+msgid "Couldn't create the default theme file in the project."
+msgstr "無法在專案中建立預設 Theme 檔案。"
+

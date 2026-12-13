@@ -96,6 +96,12 @@ class EditorResourcePicker : public HBoxContainer {
 	void _resource_changed();
 	void _file_selected(const String &p_path);
 
+	// 內建字體庫：列出編輯器旁 Fonts 資料夾中的字體，選用時才複製進專案。
+	Vector<String> font_library_files;
+	bool _is_font_picker() const;
+	void _add_font_library_submenu();
+	void _font_library_selected(int p_index);
+
 	void _resource_saved(Object *p_resource);
 
 	void _update_menu();
