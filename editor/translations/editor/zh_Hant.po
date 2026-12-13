@@ -22207,3 +22207,1979 @@ msgstr "'%s' 著色器不支援 'hint_screen_texture'。"
 
 msgid "'hint_blit_source' is not supported in '%s' shaders."
 msgstr "'%s' 著色器不支援 'hint_blit_source'。"
+
+msgctxt "GDScript Error"
+msgid "Expected end of statement after %s, found \"%s\" instead."
+msgstr "語句結束後應換行，但在%s之後發現多餘的「%s」。→ 修正：把多餘的內容移到下一行，或刪除它。"
+
+msgctxt "GDScript Error"
+msgid "Expected newline after a standalone annotation."
+msgstr "獨立註解（annotation）後必須換行。→ 修正：在 @註解 後面換行，再寫下一行程式碼。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected standalone annotation."
+msgstr "此處不應單獨出現註解（annotation）。→ 修正：把 @註解 放到要套用的變數、函式或類別正上方。"
+
+msgctxt "GDScript Error"
+msgid "Expected newline after comment string."
+msgstr "註解字串後必須換行。"
+
+msgctxt "GDScript Error"
+msgid "\"class_name\" can only be used once."
+msgstr "「class_name」只能使用一次。→ 修正：每個腳本只保留一個 class_name。"
+
+msgctxt "GDScript Error"
+msgid "\"extends\" can only be used once."
+msgstr "「extends」只能使用一次。→ 修正：每個腳本只保留一個 extends。"
+
+msgctxt "GDScript Error"
+msgid "Expected end of file."
+msgstr "預期檔案結尾，但後面還有多餘內容。→ 修正：檢查上方是否少了縮排、括號或引號。"
+
+msgctxt "GDScript Error"
+msgid "Expected identifier for the class name after \"class\"."
+msgstr "「class」後必須接類別名稱。→ 修正：例如 class MyClass:"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after class declaration."
+msgstr "類別宣告後必須接「:」。→ 修正：在類別名稱後加上冒號。"
+
+msgctxt "GDScript Error"
+msgid "Expected indented block after class declaration."
+msgstr "類別宣告後必須有縮排的程式區塊。→ 修正：下一行以 Tab 縮排並加入內容，空類別可寫 pass。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use \"extends\" more than once in the same class."
+msgstr "同一個類別內不可重複使用「extends」。"
+
+msgctxt "GDScript Error"
+msgid "Missing unindent at the end of the class body."
+msgstr "類別區塊結尾缺少取消縮排。→ 修正：檢查縮排是否一致。"
+
+msgctxt "GDScript Error"
+msgid "Expected identifier for the global class name after \"class_name\"."
+msgstr "「class_name」後必須接全域類別名稱。→ 修正：例如 class_name MyClass"
+
+msgctxt "GDScript Error"
+msgid "\"class_name\" isn't allowed in built-in scripts."
+msgstr "內嵌腳本（built-in）不能使用「class_name」。"
+
+msgctxt "GDScript Error"
+msgid "Only strings or identifiers can be used after \"extends\", found \"%s\" instead."
+msgstr "「extends」後只能接字串或識別字，但找到「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Expected superclass name after \"extends\"."
+msgstr "「extends」後必須接父類別名稱。→ 修正：例如 extends Node2D"
+
+msgctxt "GDScript Error"
+msgid "Expected superclass name after \".\"."
+msgstr "「.」後必須接父類別名稱。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" cannot be applied to a %s."
+msgstr "註解「%s」不能套用在%s上。"
+
+msgctxt "GDScript Error"
+msgid "%s \"%s\" has the same name as a previously declared %s."
+msgstr "%s「%s」與先前宣告的%s同名。→ 修正：改用不重複的名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"func\" or \"var\" after \"static\"."
+msgstr "「static」後必須接「func」或「var」。"
+
+msgctxt "GDScript Error"
+msgid "The \"export\" keyword was removed in Godot 4. Use an export annotation (\"@export\", \"@export_range\", etc.) instead."
+msgstr "Godot 4 已移除「export」關鍵字。→ 修正：改用 @export、@export_range 等匯出註解。"
+
+msgctxt "GDScript Error"
+msgid "The \"tool\" keyword was removed in Godot 4. Use the \"@tool\" annotation instead."
+msgstr "Godot 4 已移除「tool」關鍵字。→ 修正：改在腳本最上方使用 @tool。"
+
+msgctxt "GDScript Error"
+msgid "The \"onready\" keyword was removed in Godot 4. Use the \"@onready\" annotation instead."
+msgstr "Godot 4 已移除「onready」關鍵字。→ 修正：改用 @onready。"
+
+msgctxt "GDScript Error"
+msgid "The \"remote\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" instead."
+msgstr "Godot 4 已移除「remote」關鍵字。→ 修正：改用 @rpc(\"any_peer\")。"
+
+msgctxt "GDScript Error"
+msgid "The \"remotesync\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" and \"call_local\" instead."
+msgstr "Godot 4 已移除「remotesync」關鍵字。→ 修正：改用 @rpc(\"any_peer\", \"call_local\")。"
+
+msgctxt "GDScript Error"
+msgid "The \"puppet\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"authority\" instead."
+msgstr "Godot 4 已移除「puppet」關鍵字。→ 修正：改用 @rpc(\"authority\")。"
+
+msgctxt "GDScript Error"
+msgid "The \"puppetsync\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"authority\" and \"call_local\" instead."
+msgstr "Godot 4 已移除「puppetsync」關鍵字。→ 修正：改用 @rpc(\"authority\", \"call_local\")。"
+
+msgctxt "GDScript Error"
+msgid "The \"master\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" and perform a check inside the function instead."
+msgstr "Godot 4 已移除「master」關鍵字。→ 修正：改用 @rpc(\"any_peer\")，並在函式內自行檢查。"
+
+msgctxt "GDScript Error"
+msgid "The \"mastersync\" keyword was removed in Godot 4. Use the \"@rpc\" annotation with \"any_peer\" and \"call_local\", and perform a check inside the function instead."
+msgstr "Godot 4 已移除「mastersync」關鍵字。→ 修正：改用 @rpc(\"any_peer\", \"call_local\")，並在函式內自行檢查。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected %s in class body."
+msgstr "類別區塊內出現不該有的%s。→ 修正：類別內只能放 var、const、func、signal、enum、class 等宣告，其他語句需放進函式。"
+
+msgctxt "GDScript Error"
+msgid "Expected variable name after \"var\"."
+msgstr "「var」後必須接變數名稱。→ 修正：例如 var hp = 100"
+
+msgctxt "GDScript Error"
+msgid "Expected type after \":\""
+msgstr "「:」後必須接型別。→ 修正：例如 var hp: int"
+
+msgctxt "GDScript Error"
+msgid "Expected expression for variable initial value after \"=\"."
+msgstr "「=」後必須接變數初始值的運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected indented block for property after \":\"."
+msgstr "屬性宣告「:」後必須有縮排的程式區塊。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"get\" or \"set\" for property declaration."
+msgstr "屬性宣告必須是「get」或「set」。"
+
+msgctxt "GDScript Error"
+msgid "Property with inline code must go to an indented block."
+msgstr "內含程式碼的屬性必須放在縮排區塊中。"
+
+msgctxt "GDScript Error"
+msgid "Properties can only have one setter."
+msgstr "屬性只能有一個 setter。"
+
+msgctxt "GDScript Error"
+msgid "Properties can only have one getter."
+msgstr "屬性只能有一個 getter。"
+
+msgctxt "GDScript Error"
+msgid "Inline setter/getter setting cannot span across multiple lines (use \"\\\\\"\" if needed)."
+msgstr "行內 setter／getter 不能跨越多行（必要時使用「\\\"」）。"
+
+msgctxt "GDScript Error"
+msgid "Expected end of indented block for property."
+msgstr "屬性的縮排區塊缺少結尾。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"(\" after \"set\"."
+msgstr "「set」後必須接「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected parameter name after \"(\"."
+msgstr "「(」後必須接參數名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected \")\" after parameter name."
+msgstr "參數名稱後必須接「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \")\"."
+msgstr "「)」後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"=\" after \"set\""
+msgstr "「set」後必須接「=」。"
+
+msgctxt "GDScript Error"
+msgid "Expected setter function name after \"=\"."
+msgstr "「=」後必須接 setter 函式名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected \")\" after \"get(\"."
+msgstr "「get(」後必須接「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \"get()\"."
+msgstr "「get()」後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" or \"(\" after \"get\"."
+msgstr "「get」後必須接「:」或「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"=\" after \"get\""
+msgstr "「get」後必須接「=」。"
+
+msgctxt "GDScript Error"
+msgid "Expected getter function name after \"=\"."
+msgstr "「=」後必須接 getter 函式名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected constant name after \"const\"."
+msgstr "「const」後必須接常數名稱。→ 修正：例如 const MAX_HP = 100"
+
+msgctxt "GDScript Error"
+msgid "Expected initializer after constant name."
+msgstr "常數名稱後必須有初始值。→ 修正：例如 const MAX_HP = 100"
+
+msgctxt "GDScript Error"
+msgid "Expected initializer expression for constant."
+msgstr "常數必須有初始值運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected parameter name."
+msgstr "缺少參數名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected signal name after \"signal\"."
+msgstr "「signal」後必須接訊號名稱。→ 修正：例如 signal died"
+
+msgctxt "GDScript Error"
+msgid "Expected signal parameter name."
+msgstr "缺少訊號參數名稱。"
+
+msgctxt "GDScript Error"
+msgid "Signal parameters cannot have a default value."
+msgstr "訊號參數不能有預設值。"
+
+msgctxt "GDScript Error"
+msgid "Parameter with name \"%s\" was already declared for this signal."
+msgstr "此訊號已宣告過名為「%s」的參數。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \")\" after signal parameters."
+msgstr "訊號參數後缺少結尾的「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"{\" after %s."
+msgstr "%s 之後必須接「{」。"
+
+msgctxt "GDScript Error"
+msgid "Expected identifier for enum key."
+msgstr "列舉（enum）的鍵必須是識別字。"
+
+msgctxt "GDScript Error"
+msgid "Name \"%s\" was already in this enum (at line %d)."
+msgstr "名稱「%s」已存在於此列舉中（第 %d 行）。"
+
+msgctxt "GDScript Error"
+msgid "Name \"%s\" is already used as a class %s."
+msgstr "名稱「%s」已被用作類別的%s。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression value after \"=\"."
+msgstr "「=」後必須接列舉值運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \"}\" for enum."
+msgstr "列舉缺少結尾的「}」。→ 修正：補上「}」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot have parameters after the rest parameter."
+msgstr "其餘參數（rest parameter）之後不能再有參數。"
+
+msgctxt "GDScript Error"
+msgid "The rest parameter cannot have a default value."
+msgstr "其餘參數（rest parameter）不能有預設值。"
+
+msgctxt "GDScript Error"
+msgid "Cannot have mandatory parameters after optional parameters."
+msgstr "必要參數不能出現在選用參數之後。→ 修正：把有預設值的參數移到最後。"
+
+msgctxt "GDScript Error"
+msgid "Parameter with name \"%s\" was already declared for this %s."
+msgstr "此%s已宣告過名為「%s」的參數。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \")\" after %s parameters."
+msgstr "%s的參數後缺少結尾的「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected return type or \"void\" after \"->\"."
+msgstr "「->」後必須接回傳型別或「void」。→ 修正：例如 -> int 或 -> void"
+
+msgctxt "GDScript Error"
+msgid "Static constructor must be declared static."
+msgstr "靜態建構函式必須宣告為 static。"
+
+msgctxt "GDScript Error"
+msgid "Static constructor cannot have parameters."
+msgstr "靜態建構函式不能有參數。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after lambda declaration."
+msgstr "Lambda 宣告後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected function name after \"func\"."
+msgstr "「func」後必須接函式名稱。→ 修正：例如 func _ready():"
+
+msgctxt "GDScript Error"
+msgid "Expected opening \"(\" after function name."
+msgstr "函式名稱後必須接「(」。→ 修正：例如 func _ready():"
+
+msgctxt "GDScript Error"
+msgid "\"@deprecated\" annotation does not exist. Use \"## @deprecated: Reason here.\" instead."
+msgstr "「@deprecated」註解不存在。→ 修正：改用「## @deprecated: 原因」。"
+
+msgctxt "GDScript Error"
+msgid "\"@experimental\" annotation does not exist. Use \"## @experimental: Reason here.\" instead."
+msgstr "「@experimental」註解不存在。→ 修正：改用「## @experimental: 原因」。"
+
+msgctxt "GDScript Error"
+msgid "\"@tutorial\" annotation does not exist. Use \"## @tutorial(Title): https://example.com\" instead."
+msgstr "「@tutorial」註解不存在。→ 修正：改用「## @tutorial(標題): https://example.com」。"
+
+msgctxt "GDScript Error"
+msgid "Unrecognized annotation: \"%s\"."
+msgstr "無法辨識的註解：「%s」。→ 修正：檢查拼字，或確認該註解在 Godot 4 中存在。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" must be at the top of the script, before \"extends\" and \"class_name\"."
+msgstr "註解「%s」必須放在腳本最上方，且在「extends」與「class_name」之前。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" is not allowed in this level."
+msgstr "註解「%s」不能用在此層級。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as the annotation argument."
+msgstr "註解的參數必須是運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \")\" after annotation arguments."
+msgstr "註解參數後缺少結尾的「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" does not precede a valid target, so it will have no effect."
+msgstr "註解「%s」之後沒有合法的目標，因此不會生效。→ 修正：把它放到變數、函式或類別正上方。"
+
+msgctxt "GDScript Error"
+msgid "Expected indented block after %s."
+msgstr "%s後必須有縮排的程式區塊。→ 修正：下一行以 Tab 縮排並加入內容，暫時沒有內容可先寫 pass。"
+
+msgctxt "GDScript Error"
+msgid "Too many statement errors."
+msgstr "語句錯誤過多，已停止回報。→ 修正：先修正最前面的錯誤，其餘可能會一併消失。"
+
+msgctxt "GDScript Error"
+msgid "There is already a %s named \"%s\" declared in this scope."
+msgstr "此範圍內已有名為「%s」的%s。"
+
+msgctxt "GDScript Error"
+msgid "Missing unindent at the end of %s."
+msgstr "%s結尾缺少取消縮排。→ 修正：檢查縮排是否一致。"
+
+msgctxt "GDScript Error"
+msgid "Expected newline after \";\" at the end of %s."
+msgstr "%s結尾的「;」後必須換行。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" cannot be applied to a statement."
+msgstr "註解「%s」不能套用在語句上。"
+
+msgctxt "GDScript Error"
+msgid "Constructor cannot return a value."
+msgstr "建構函式不能回傳值。"
+
+msgctxt "GDScript Error"
+msgid "Expected statement, found \"%s\" instead."
+msgstr "缺少語句，但找到「%s」。→ 修正：檢查此行是否缺少運算式或寫錯關鍵字。"
+
+msgctxt "GDScript Error"
+msgid "Standalone lambdas cannot be accessed. Consider assigning it to a variable."
+msgstr "獨立的 Lambda 無法被存取。→ 修正：把它指定給變數。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"(\" after \"assert\"."
+msgstr "「assert」後必須接「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression to assert."
+msgstr "必須提供要斷言的運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected error message for assert after \",\"."
+msgstr "「,」後必須接斷言的錯誤訊息。"
+
+msgctxt "GDScript Error"
+msgid "Expected \")\" after assert expression."
+msgstr "斷言運算式後缺少「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use \"break\" outside of a loop."
+msgstr "「break」不能用在迴圈之外。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use \"continue\" outside of a loop."
+msgstr "「continue」不能用在迴圈之外。"
+
+msgctxt "GDScript Error"
+msgid "Expected loop variable name after \"for\"."
+msgstr "「for」後必須接迴圈變數名稱。→ 修正：例如 for i in range(10):"
+
+msgctxt "GDScript Error"
+msgid "Expected type specifier after \":\"."
+msgstr "「:」後必須接型別。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"in\" or \":\" after \"for\" variable name."
+msgstr "「for」變數名稱後必須接「in」或「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"in\" after \"for\" variable type specifier."
+msgstr "「for」變數的型別後必須接「in」。"
+
+msgctxt "GDScript Error"
+msgid "Expected iterable after \"in\"."
+msgstr "「in」後必須接可迭代的內容。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \"for\" condition."
+msgstr "「for」條件後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected conditional expression after \"%s\"."
+msgstr "「%s」後必須接條件運算式。→ 修正：例如 if hp > 0:"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \"%s\" condition."
+msgstr "「%s」條件後必須接「:」。→ 修正：在條件結尾加上冒號。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \"else\"."
+msgstr "「else」後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression to test after \"match\"."
+msgstr "「match」後必須接要比對的運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \"match\" expression."
+msgstr "「match」運算式後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected a newline after \"match\" statement."
+msgstr "「match」語句後必須換行。"
+
+msgctxt "GDScript Error"
+msgid "Expected an indented block after \"match\" statement."
+msgstr "「match」語句後必須有縮排的程式區塊。"
+
+msgctxt "GDScript Error"
+msgid "Expected newline after \"pass\"."
+msgstr "「pass」後必須換行。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use a variable bind with multiple patterns."
+msgstr "變數綁定不能搭配多個模式。"
+
+msgctxt "GDScript Error"
+msgid "Rest pattern can only be used inside array and dictionary patterns."
+msgstr "其餘模式（..）只能用在陣列與字典模式中。"
+
+msgctxt "GDScript Error"
+msgid "No pattern found for \"match\" branch."
+msgstr "「match」分支缺少模式。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression for pattern guard after \"when\"."
+msgstr "「when」後必須接模式守衛（pattern guard）運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\"%s after \"match\" %s."
+msgstr "%s 之後的「match」%s前必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected bind name after \"var\"."
+msgstr "「var」後必須接綁定名稱。"
+
+msgctxt "GDScript Error"
+msgid "Bind variable name \"%s\" was already used in this pattern."
+msgstr "綁定變數名稱「%s」已在此模式中使用。"
+
+msgctxt "GDScript Error"
+msgid "There's already a %s named \"%s\" in this scope."
+msgstr "此範圍內已有名為「%2$s」的%1$s。"
+
+msgctxt "GDScript Error"
+msgid "The \"..\" pattern must be the last element in the pattern array."
+msgstr "「..」模式必須是陣列模式的最後一個元素。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"]\" to close the array pattern."
+msgstr "陣列模式缺少結尾的「]」。→ 修正：補上「]」。"
+
+msgctxt "GDScript Error"
+msgid "The \"..\" pattern must be the last element in the pattern dictionary."
+msgstr "「..」模式必須是字典模式的最後一個元素。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as key for dictionary pattern."
+msgstr "字典模式的鍵必須是運算式。"
+
+msgctxt "GDScript Error"
+msgid "The \"..\" pattern cannot be used as a value."
+msgstr "「..」模式不能當作值使用。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"}\" to close the dictionary pattern."
+msgstr "字典模式缺少結尾的「}」。→ 修正：補上「}」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression for match pattern."
+msgstr "match 模式缺少運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected conditional expression after \"while\"."
+msgstr "「while」後必須接條件運算式。→ 修正：例如 while hp > 0:"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after \"while\" condition."
+msgstr "「while」條件後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Parser bug: parsing literal node without literal token."
+msgstr "解析器錯誤：解析字面值節點時沒有字面值符號。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use \"self\" inside a static function."
+msgstr "靜態函式中不能使用「self」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression after \"-\" operator."
+msgstr "「-」運算子後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression after \"+\" operator."
+msgstr "「+」運算子後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression after \"~\" operator."
+msgstr "「~」運算子後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression after \"%s\" operator."
+msgstr "「%s」運算子後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"in\" after \"not\" in content-test operator."
+msgstr "內容檢測運算子中，「not」後必須接「in」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as ternary condition after \"if\"."
+msgstr "三元運算子的「if」後必須接條件運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"else\" after ternary operator condition."
+msgstr "三元運算子的條件後必須接「else」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression after \"else\"."
+msgstr "「else」後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Assignment is not allowed inside an expression."
+msgstr "運算式內不允許指派。→ 修正：若要比較請使用「==」。"
+
+msgctxt "GDScript Error"
+msgid "Only identifier, attribute access, and subscription access can be used as assignment target."
+msgstr "只有識別字、屬性存取與下標存取可以作為指派目標。"
+
+msgctxt "GDScript Error"
+msgid "Expected an expression after \"=\"."
+msgstr "「=」後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected signal or coroutine after \"await\"."
+msgstr "「await」後必須接訊號或協程。→ 修正：例如 await get_tree().create_timer(1).timeout"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as array element."
+msgstr "陣列元素必須是運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \"]\" after array elements."
+msgstr "陣列元素後缺少結尾的「]」。→ 修正：補上「]」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as dictionary key."
+msgstr "字典的鍵必須是運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" or \"=\" after dictionary key."
+msgstr "字典的鍵後必須接「:」或「=」。"
+
+msgctxt "GDScript Error"
+msgid "Expected identifier or string as Lua-style dictionary key (e.g \"{ key = value }\")."
+msgstr "Lua 風格的字典鍵必須是識別字或字串（例如「{ key = value }」）。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"=\" after dictionary key. Mixing dictionary styles is not allowed."
+msgstr "字典的鍵後必須接「=」。不允許混用字典風格。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"=\" after dictionary key."
+msgstr "字典的鍵後必須接「=」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after dictionary key. Mixing dictionary styles is not allowed."
+msgstr "字典的鍵後必須接「:」。不允許混用字典風格。"
+
+msgctxt "GDScript Error"
+msgid "Expected \":\" after dictionary key."
+msgstr "字典的鍵後必須接「:」。→ 修正：在行尾加上冒號「:」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as dictionary value."
+msgstr "字典的值必須是運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \"}\" after dictionary elements."
+msgstr "字典元素後缺少結尾的「}」。→ 修正：補上「}」。"
+
+msgctxt "GDScript Error"
+msgid "Expected grouping expression."
+msgstr "必須是括號運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \")\" after grouping expression."
+msgstr "括號運算式後缺少結尾的「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected identifier after \".\" for attribute access."
+msgstr "「.」後必須接屬性名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression after \"[\"."
+msgstr "「[」後必須接運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"]\" after subscription index."
+msgstr "下標索引後缺少「]」。→ 修正：補上「]」。"
+
+msgctxt "GDScript Error"
+msgid "Expected type specifier after \"as\"."
+msgstr "「as」後必須接型別。→ 修正：例如 value as int"
+
+msgctxt "GDScript Error"
+msgid "Cannot use implicit \"super\" call outside of a function."
+msgstr "函式以外不能使用隱含的「super」呼叫。"
+
+msgctxt "GDScript Error"
+msgid "Expected \".\" or \"(\" after \"super\"."
+msgstr "「super」後必須接「.」或「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected function name after \".\"."
+msgstr "「.」後必須接函式名稱。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"(\" after function name."
+msgstr "函式名稱後必須接「(」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call on an expression. Use \".call()\" if it's a Callable."
+msgstr "無法對運算式進行呼叫。若它是 Callable，請使用「.call()」。"
+
+msgctxt "GDScript Error"
+msgid "Expected expression as the function argument."
+msgstr "函式引數必須是運算式。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \")\" after call arguments."
+msgstr "呼叫引數後缺少結尾的「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected node path as string or identifier after \"%s\"."
+msgstr "「%s」後必須接字串或識別字形式的節點路徑。"
+
+msgctxt "GDScript Error"
+msgid "\"%\" is only valid in the beginning of a node name (either after \"$\" or after \"/\")"
+msgstr "「%」只能出現在節點名稱開頭（在「$」或「/」之後）。"
+
+msgctxt "GDScript Error"
+msgid "\"/\" is only valid at the beginning of the path or after a node name."
+msgstr "「/」只能出現在路徑開頭或節點名稱之後。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected \"%s\" in node path."
+msgstr "節點路徑中不應出現「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Expected \"(\" after \"preload\"."
+msgstr "「preload」後必須接「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected resource path after \"(\"."
+msgstr "「(」後必須接資源路徑。"
+
+msgctxt "GDScript Error"
+msgid "Expected \")\" after preload path."
+msgstr "preload 路徑後缺少「)」。→ 修正：補上「)」。"
+
+msgctxt "GDScript Error"
+msgid "Expected opening \"(\" after lambda name."
+msgstr "Lambda 名稱後必須接「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected opening \"(\" after \"func\"."
+msgstr "「func」後必須接「(」。"
+
+msgctxt "GDScript Error"
+msgid "Expected type specifier after \"is\"."
+msgstr "「is」後必須接型別。"
+
+msgctxt "GDScript Error"
+msgid "Expected type specifier after \"is not\"."
+msgstr "「is not」後必須接型別。"
+
+msgctxt "GDScript Error"
+msgid "\"yield\" was removed in Godot 4. Use \"await\" instead."
+msgstr "Godot 4 已移除「yield」。→ 修正：改用「await」。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected \"?\" in source. If you want a ternary operator, use \"truthy_value if true_condition else falsy_value\"."
+msgstr "原始碼中出現不該有的「?」。若要使用三元運算子，請寫成「值A if 條件 else 值B」。"
+
+msgctxt "GDScript Error"
+msgid "\"void\" is only allowed for a function return type."
+msgstr "「void」只能用在函式的回傳型別。"
+
+msgctxt "GDScript Error"
+msgid "Expected type for collection after \"%s\"."
+msgstr "「%s」後必須接集合的型別。"
+
+msgctxt "GDScript Error"
+msgid "Nested typed collections are not supported."
+msgstr "不支援巢狀的型別化集合。"
+
+msgctxt "GDScript Error"
+msgid "Expected closing \"]\" after collection type."
+msgstr "集合型別後缺少結尾的「]」。→ 修正：補上「]」。"
+
+msgctxt "GDScript Error"
+msgid "Expected inner type name after \".\"."
+msgstr "「.」後必須接內層型別名稱。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" requires at most %d arguments, but %d were given."
+msgstr "註解「%s」最多只接受 %d 個引數，但給了 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" requires at least %d arguments, but %d were given."
+msgstr "註解「%s」至少需要 %d 個引數，但只給了 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Argument %d of annotation \"%s\" must be a string literal."
+msgstr "註解「%2$s」的第 %1$d 個引數必須是字串字面值。"
+
+msgctxt "GDScript Error"
+msgid "\"@tool\" annotation can only be used once."
+msgstr "「@tool」註解只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "\"@icon\" annotation can only be used once."
+msgstr "「@icon」註解只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "\"@icon\" annotation argument must contain the path to the icon."
+msgstr "「@icon」註解的引數必須包含圖示路徑。"
+
+msgctxt "GDScript Error"
+msgid "\"%s\" annotation can only be used once per script."
+msgstr "「%s」註解每個腳本只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "\"@abstract\" annotation can only be used once per class."
+msgstr "「@abstract」註解每個類別只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "\"@abstract\" annotation cannot be applied to static functions."
+msgstr "「@abstract」註解不能用在靜態函式。"
+
+msgctxt "GDScript Error"
+msgid "\"@abstract\" annotation can only be used once per function."
+msgstr "「@abstract」註解每個函式只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "\"@onready\" can only be used in classes that inherit \"Node\"."
+msgstr "「@onready」只能用在繼承「Node」的類別。"
+
+msgctxt "GDScript Error"
+msgid "\"@onready\" annotation cannot be applied to a static variable."
+msgstr "「@onready」註解不能用在靜態變數。"
+
+msgctxt "GDScript Error"
+msgid "\"@onready\" annotation can only be used once per variable."
+msgstr "「@onready」註解每個變數只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" cannot be applied to a static variable."
+msgstr "註解「%s」不能用在靜態變數。"
+
+msgctxt "GDScript Error"
+msgid "Annotation \"%s\" cannot be used with another \"@export\" annotation."
+msgstr "註解「%s」不能與另一個「@export」註解併用。"
+
+msgctxt "GDScript Error"
+msgid "Argument %d of annotation \"%s\" is empty."
+msgstr "註解「%2$s」的第 %1$d 個引數是空的。"
+
+msgctxt "GDScript Error"
+msgid "Argument %d of annotation \"%s\" contains a comma. Use separate arguments instead."
+msgstr "註解「%2$s」的第 %1$d 個引數含有逗號。請改用分開的引數。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_flags\": Expected flag name."
+msgstr "「@export_flags」註解的第 %d 個引數無效：必須有旗標名稱。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_flags\": Expected flag value."
+msgstr "「@export_flags」註解的第 %d 個引數無效：必須有旗標值。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_flags\": The flag value must be a valid integer."
+msgstr "「@export_flags」註解的第 %d 個引數無效：旗標值必須是有效整數。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_flags\": The flag value must be at least 1 and at most 2 ** %d - 1."
+msgstr "「@export_flags」註解的第 %d 個引數無效：旗標值必須介於 1 與 2 ** %d - 1 之間。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_flags\": Starting from argument %d, the flag value must be specified explicitly."
+msgstr "「@export_flags」註解的第 %d 個引數無效：從第 %d 個引數開始，必須明確指定旗標值。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_node_path\": The class \"%s\" was not found in the global scope."
+msgstr "「@export_node_path」註解的第 %d 個引數無效：在全域範圍找不到類別「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument %d of annotation \"@export_node_path\": The class \"%s\" does not inherit \"Node\"."
+msgstr "「@export_node_path」註解的第 %d 個引數無效：類別「%s」不繼承「Node」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use simple \"@export\" annotation with variable without type or initializer, since type can't be inferred."
+msgstr "沒有型別也沒有初始值的變數無法使用單純的「@export」，因為無法推斷型別。→ 修正：補上型別或初始值，例如 @export var hp: int = 100"
+
+msgctxt "GDScript Error"
+msgid "Cannot use simple \"@export\" annotation because the type of the initialized value can't be inferred."
+msgstr "無法使用單純的「@export」，因為無法推斷初始值的型別。→ 修正：明確指定型別，例如 @export var hp: int"
+
+msgctxt "GDScript Error"
+msgid "Export type can only be built-in, a resource, a node, or an enum."
+msgstr "匯出型別只能是內建型別、資源、節點或列舉。"
+
+msgctxt "GDScript Error"
+msgid "Node export is only supported in Node-derived classes, but the current class inherits \"%s\"."
+msgstr "只有繼承 Node 的類別才支援匯出節點，但目前類別繼承「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Tool buttons can only be used in tool scripts (add \"@tool\" to the top of the script)."
+msgstr "工具按鈕只能用在工具腳本（請在腳本最上方加上 @tool）。"
+
+msgctxt "GDScript Error"
+msgid "\"@export_tool_button\" annotation requires a variable of type \"Callable\", but type \"%s\" was given instead."
+msgstr "「@export_tool_button」註解需要「Callable」型別的變數，但給的是「%s」型別。"
+
+msgctxt "GDScript Error"
+msgid "Invalid warning name: \"%s\"."
+msgstr "無效的警告名稱：「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Warning \"%s\" is already being ignored by \"@warning_ignore_start\" at line %d."
+msgstr "警告「%1$s」已被第 %2$d 行的「@warning_ignore_start」忽略。"
+
+msgctxt "GDScript Error"
+msgid "Warning \"%s\" is not being ignored by \"@warning_ignore_start\"."
+msgstr "警告「%s」並未被「@warning_ignore_start」忽略。"
+
+msgctxt "GDScript Error"
+msgid "RPC annotations can only be used once per function."
+msgstr "RPC 註解每個函式只能使用一次。"
+
+msgctxt "GDScript Error"
+msgid "Invalid RPC argument. Must be one of: \"call_local\"/\"call_remote\" (local calls), \"any_peer\"/\"authority\" (permission), \"reliable\"/\"unreliable\"/\"unreliable_ordered\" (transfer mode)."
+msgstr "無效的 RPC 引數。必須是「call_local」／「call_remote」（本地呼叫）、「any_peer」／「authority」（權限）、「reliable」／「unreliable」／「unreliable_ordered」（傳輸模式）之一。"
+
+msgctxt "GDScript Error"
+msgid "Invalid RPC config. The locality (\"call_local\"/\"call_remote\") must be specified no more than once."
+msgstr "無效的 RPC 設定。本地性（「call_local」／「call_remote」）最多只能指定一次。"
+
+msgctxt "GDScript Error"
+msgid "Invalid RPC config. The permission (\"any_peer\"/\"authority\") must be specified no more than once."
+msgstr "無效的 RPC 設定。權限（「any_peer」／「authority」）最多只能指定一次。"
+
+msgctxt "GDScript Error"
+msgid "Invalid RPC config. The transfer mode (\"reliable\"/\"unreliable\"/\"unreliable_ordered\") must be specified no more than once."
+msgstr "無效的 RPC 設定。傳輸模式（「reliable」／「unreliable」／「unreliable_ordered」）最多只能指定一次。"
+
+msgctxt "GDScript Error"
+msgid "Member \"%s\" redefined (original in native class '%s')"
+msgstr "成員「%s」重複定義（原本位於原生類別「%s」）。"
+
+msgctxt "GDScript Error"
+msgid "The member \"%s\" shadows a native class."
+msgstr "成員「%s」遮蔽了原生類別。→ 修正：改用不同的名稱。"
+
+msgctxt "GDScript Error"
+msgid "The member \"%s\" cannot have the same name as a builtin type."
+msgstr "成員「%s」不能與內建型別同名。→ 修正：改用不同的名稱。"
+
+msgctxt "GDScript Error"
+msgid "The member \"%s\" already exists in parent class %s."
+msgstr "成員「%s」已存在於父類別 %s。→ 修正：改用不同的名稱。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve class \"%s\": Cyclic reference."
+msgstr "無法解析類別「%s」：循環參照。"
+
+msgctxt "GDScript Error"
+msgid "Could not parse script \"%s\": %s."
+msgstr "無法解析腳本「%s」：%s。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve inheritance for class \"%s\"."
+msgstr "無法解析類別「%s」的繼承關係。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" hides a built-in type."
+msgstr "類別「%s」遮蔽了內建型別。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" hides a native class."
+msgstr "類別「%s」遮蔽了原生類別。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" hides a global script class."
+msgstr "類別「%s」遮蔽了全域腳本類別。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" hides an autoload singleton."
+msgstr "類別「%s」遮蔽了自動載入（autoload）單例。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve super class path \"%s\"."
+msgstr "無法解析父類別路徑「%s」。→ 修正：確認路徑是否正確、檔案是否存在。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve super class inheritance from \"%s\"."
+msgstr "無法解析「%s」的父類別繼承關係。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve an empty super class path."
+msgstr "無法解析空的父類別路徑。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve super class \"%s\"."
+msgstr "無法解析父類別「%s」。→ 修正：檢查拼字，或確認該類別存在。"
+
+msgctxt "GDScript Error"
+msgid "Singleton %s is not a GDScript."
+msgstr "單例 %s 不是 GDScript。"
+
+msgctxt "GDScript Error"
+msgid "Could not parse singleton from \"%s\"."
+msgstr "無法從「%s」解析單例。"
+
+msgctxt "GDScript Error"
+msgid "Cannot inherit native class \"%s\" because it is an engine singleton."
+msgstr "無法繼承原生類別「%s」，因為它是引擎單例。"
+
+msgctxt "GDScript Error"
+msgid "Constant \"%s\" is not a preloaded script or class."
+msgstr "常數「%s」不是預載入的腳本或類別。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use %s \"%s\" in extends chain."
+msgstr "extends 鏈中不能使用%s「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Could not find base class \"%s\"."
+msgstr "找不到基底類別「%s」。→ 修正：檢查拼字，或確認該類別存在。"
+
+msgctxt "GDScript Error"
+msgid "Cannot get nested types for extension from non-GDScript type \"%s\"."
+msgstr "無法從非 GDScript 型別「%s」取得巢狀型別。"
+
+msgctxt "GDScript Error"
+msgid "Could not find nested type \"%s\"."
+msgstr "找不到巢狀型別「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Identifier \"%s\" is not a preloaded script or class."
+msgstr "識別字「%s」不是預載入的腳本或類別。"
+
+msgctxt "GDScript Error"
+msgid "Cyclic inheritance."
+msgstr "循環繼承。→ 修正：檢查 extends 是否形成了迴圈（A 繼承 B、B 又繼承 A）。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve datatype: Cyclic reference."
+msgstr "無法解析資料型別：循環參照。"
+
+msgctxt "GDScript Error"
+msgid "Local constant \"%s\" is not resolved at this point."
+msgstr "區域常數「%s」在此處尚未解析。"
+
+msgctxt "GDScript Error"
+msgid "Could not parse script from \"%s\"."
+msgstr "無法從「%s」解析腳本。"
+
+msgctxt "GDScript Error"
+msgid "Local constant \"%s\" is not a valid type."
+msgstr "區域常數「%s」不是有效的型別。"
+
+msgctxt "GDScript Error"
+msgid "Local %s \"%s\" cannot be used as a type."
+msgstr "區域%s「%s」不能當作型別使用。"
+
+msgctxt "GDScript Error"
+msgid "Name \"%s\" is not a nested type of \"Variant\"."
+msgstr "名稱「%s」不是「Variant」的巢狀型別。"
+
+msgctxt "GDScript Error"
+msgid "Variant only contains enum types, which do not have nested types."
+msgstr "Variant 只包含列舉型別，沒有巢狀型別。"
+
+msgctxt "GDScript Error"
+msgid "Name \"%s\" is not a nested type of \"%s\"."
+msgstr "名稱「%s」不是「%s」的巢狀型別。"
+
+msgctxt "GDScript Error"
+msgid "Built-in types only contain enum types, which do not have nested types."
+msgstr "內建型別只包含列舉型別，沒有巢狀型別。"
+
+msgctxt "GDScript Error"
+msgid "Could not parse global class \"%s\" from \"%s\"."
+msgstr "無法從「%2$s」解析全域類別「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "The referenced autoload \"%s\" (from \"%s\") could not be loaded."
+msgstr "參照的自動載入「%s」（來自「%s」）無法載入。→ 修正：檢查專案設定中的自動載入路徑。"
+
+msgctxt "GDScript Error"
+msgid "Could not parse singleton \"%s\" from \"%s\"."
+msgstr "無法從「%2$s」解析單例「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "Enums cannot contain nested types."
+msgstr "列舉不能包含巢狀型別。"
+
+msgctxt "GDScript Error"
+msgid "\"%s\" is a %s but does not contain a type."
+msgstr "「%s」是%s，但不含型別。"
+
+msgctxt "GDScript Error"
+msgid "Could not find type \"%s\" in the current scope."
+msgstr "在目前範圍找不到型別「%s」。→ 修正：檢查拼字，或確認該類別存在。"
+
+msgctxt "GDScript Error"
+msgid "Could not find type \"%s\" under base \"%s\"."
+msgstr "在基底「%2$s」下找不到型別「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "Member \"%s\" under base \"%s\" is not a valid type."
+msgstr "基底「%2$s」下的成員「%1$s」不是有效的型別。"
+
+msgctxt "GDScript Error"
+msgid "Could not find type \"%s\" in \"%s\"."
+msgstr "在「%2$s」中找不到型別「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "Could not find nested type \"%s\" under base \"%s\"."
+msgstr "在基底「%2$s」下找不到巢狀型別「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "Typed arrays require exactly one collection element type."
+msgstr "型別化陣列必須剛好有一個集合元素型別。→ 修正：例如 Array[int]"
+
+msgctxt "GDScript Error"
+msgid "Typed dictionaries require exactly two collection element types."
+msgstr "型別化字典必須剛好有兩個集合元素型別。→ 修正：例如 Dictionary[String, int]"
+
+msgctxt "GDScript Error"
+msgid "Only arrays and dictionaries can specify collection element types."
+msgstr "只有陣列與字典可以指定集合元素型別。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve member \"%s\": Cyclic reference."
+msgstr "無法解析成員「%s」：循環參照。"
+
+msgctxt "GDScript Error"
+msgid "Could not parse script \"%s\": %s (While resolving external class member \"%s\")."
+msgstr "無法解析腳本「%s」：%s（解析外部類別成員「%s」時）。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve external class member \"%s\"."
+msgstr "無法解析外部類別成員「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Enum values must be constant."
+msgstr "列舉值必須是常數。"
+
+msgctxt "GDScript Error"
+msgid "Enum values must be integers."
+msgstr "列舉值必須是整數。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve class \"%s\"."
+msgstr "無法解析類別「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Getter \"%s\" not found."
+msgstr "找不到 getter「%s」。→ 修正：確認該函式存在且名稱正確。"
+
+msgctxt "GDScript Error"
+msgid "Function \"%s\" cannot be used as getter because of its signature."
+msgstr "函式「%s」的簽章不符，無法作為 getter。"
+
+msgctxt "GDScript Error"
+msgid "Function with return type \"%s\" cannot be used as getter for a property of type \"%s\"."
+msgstr "回傳型別為「%s」的函式不能作為型別「%s」屬性的 getter。"
+
+msgctxt "GDScript Error"
+msgid "Setter \"%s\" not found."
+msgstr "找不到 setter「%s」。→ 修正：確認該函式存在且名稱正確。"
+
+msgctxt "GDScript Error"
+msgid "Function \"%s\" cannot be used as setter because of its signature."
+msgstr "函式「%s」的簽章不符，無法作為 setter。"
+
+msgctxt "GDScript Error"
+msgid "Function with argument type \"%s\" cannot be used as setter for a property of type \"%s\"."
+msgstr "引數型別為「%s」的函式不能作為型別「%s」屬性的 setter。"
+
+msgctxt "GDScript Error"
+msgid "Getter with type \"%s\" cannot be used along with setter of type \"%s\"."
+msgstr "型別「%s」的 getter 不能與型別「%s」的 setter 併用。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" is not abstract but contains abstract methods. Mark the class as \"@abstract\" or remove \"@abstract\" from all methods in this class."
+msgstr "類別「%s」不是抽象類別，卻含有抽象方法。→ 修正：把類別標記為「@abstract」，或移除所有方法上的「@abstract」。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" must implement \"%s.%s()\" and other inherited abstract methods or be marked as \"@abstract\"."
+msgstr "類別「%s」必須實作「%s.%s()」及其他繼承的抽象方法，或標記為「@abstract」。"
+
+msgctxt "GDScript Error"
+msgid "Argument %d of annotation \"%s\" isn't a constant expression."
+msgstr "註解「%2$s」的第 %1$d 個引數不是常數運算式。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument for annotation \"%s\": argument %d should be \"%s\" but is \"%s\"."
+msgstr "註解「%s」的引數無效：第 %d 個引數應為「%s」，但實際是「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot convert argument %d of annotation \"%s\" from \"%s\" to \"%s\"."
+msgstr "無法將註解「%2$s」的第 %1$d 個引數從「%3$s」轉換為「%4$s」。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve function \"%s\": Cyclic reference."
+msgstr "無法解析函式「%s」：循環參照。"
+
+msgctxt "GDScript Error"
+msgid "The rest parameter type must be \"Array\", but \"%s\" is specified."
+msgstr "其餘參數的型別必須是「Array」，但指定的是「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Typed arrays are currently not supported for the rest parameter."
+msgstr "目前不支援其餘參數使用型別化陣列。"
+
+msgctxt "GDScript Error"
+msgid "Constructor cannot have an explicit return type."
+msgstr "建構函式不能明確指定回傳型別。"
+
+msgctxt "GDScript Error"
+msgid "Static constructor cannot have an explicit return type."
+msgstr "靜態建構函式不能明確指定回傳型別。"
+
+msgctxt "GDScript Error"
+msgid "The function signature doesn't match the parent. Parent signature is \"%s\"."
+msgstr "函式簽章與父類別不符。父類別的簽章是「%s」。→ 修正：讓參數與回傳型別和父類別一致。"
+
+msgctxt "GDScript Error"
+msgid "A lambda function must have a \":\" followed by a body."
+msgstr "Lambda 函式必須有「:」與其後的函式本體。"
+
+msgctxt "GDScript Error"
+msgid "A function must either have a \":\" followed by a body, or be marked as \"@abstract\"."
+msgstr "函式必須有「:」與其後的函式本體，或標記為「@abstract」。"
+
+msgctxt "GDScript Error"
+msgid "An abstract function cannot have a body."
+msgstr "抽象函式不能有函式本體。"
+
+msgctxt "GDScript Error"
+msgid "Not all code paths return a value."
+msgstr "並非所有程式碼路徑都有回傳值。→ 修正：確認每個分支（if／else／match）最後都有 return。"
+
+msgctxt "GDScript Error"
+msgid "Assigned value for %s \"%s\" isn't a constant expression."
+msgstr "%s「%s」的指定值不是常數運算式。"
+
+msgctxt "GDScript Error"
+msgid "Cannot infer the type of \"%s\" %s because the value doesn't have a set type."
+msgstr "無法推斷%2$s「%1$s」的型別，因為值沒有設定型別。→ 修正：明確寫出型別，例如 var x: int = ..."
+
+msgctxt "GDScript Error"
+msgid "Cannot infer the type of \"%s\" %s because the value is \"null\"."
+msgstr "無法推斷%2$s「%1$s」的型別，因為值是「null」。→ 修正：明確寫出型別。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve type for %s \"%s\"."
+msgstr "無法解析%s「%s」的型別。"
+
+msgctxt "GDScript Error"
+msgid "Cannot assign a value of type %s to %s \"%s\" with specified type %s."
+msgstr "無法將型別 %1$s 的值指派給指定了型別 %4$s 的%2$s「%3$s」。→ 修正：改用相符的型別，或先轉型。"
+
+msgctxt "GDScript Error"
+msgid "Invalid call for \"range()\" function. Expected at least 1 argument, none given."
+msgstr "「range()」函式呼叫無效。至少需要 1 個引數，但沒有給。"
+
+msgctxt "GDScript Error"
+msgid "Invalid call for \"range()\" function. Expected at most 3 arguments, %d given."
+msgstr "「range()」函式呼叫無效。最多只接受 3 個引數，但給了 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Unable to iterate on object of type \"%s\"."
+msgstr "無法對型別「%s」的物件進行迭代。"
+
+msgctxt "GDScript Error"
+msgid "Unable to iterate on value of type \"%s\"."
+msgstr "無法對型別「%s」的值進行迭代。"
+
+msgctxt "GDScript Error"
+msgid "Unable to iterate on value of type \"%s\" with variable of type \"%s\"."
+msgstr "無法用型別「%2$s」的變數迭代型別「%1$s」的值。"
+
+msgctxt "GDScript Error"
+msgid "Expected string for assert error message."
+msgstr "斷言的錯誤訊息必須是字串。"
+
+msgctxt "GDScript Error"
+msgid "Expression in match pattern must be a constant expression, an identifier, or an attribute access (\"A.B\")."
+msgstr "match 模式中的運算式必須是常數運算式、識別字或屬性存取（「A.B」）。"
+
+msgctxt "GDScript Error"
+msgid "Expression in dictionary pattern key must be a constant."
+msgstr "字典模式的鍵必須是常數。"
+
+msgctxt "GDScript Error"
+msgid "A void function cannot return a value."
+msgstr "void 函式不能回傳值。→ 修正：移除 return 後面的值，或把函式的回傳型別改成對應型別。"
+
+msgctxt "GDScript Error"
+msgid "Cannot return value of type \"%s\" because the function return type is \"%s\"."
+msgstr "無法回傳型別「%s」的值，因為函式的回傳型別是「%s」。→ 修正：回傳相符型別的值，或修改函式的回傳型別。"
+
+msgctxt "GDScript Error"
+msgid "Cannot %s a value of type \"%s\" as \"%s\"."
+msgstr "無法將型別「%2$s」的值%1$s為「%3$s」。"
+
+msgctxt "GDScript Error"
+msgid "Failed to convert a value of type \"%s\" to \"%s\"."
+msgstr "無法將型別「%s」的值轉換為「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot have an element of type \"%s\" in an array of type \"Array[%s]\"."
+msgstr "型別為「Array[%2$s]」的陣列不能包含型別「%1$s」的元素。"
+
+msgctxt "GDScript Error"
+msgid "Cannot have a key of type \"%s\" in a dictionary of type \"Dictionary[%s, %s]\"."
+msgstr "型別為「Dictionary[%2$s, %3$s]」的字典不能使用型別「%1$s」的鍵。"
+
+msgctxt "GDScript Error"
+msgid "Cannot have a value of type \"%s\" in a dictionary of type \"Dictionary[%s, %s]\"."
+msgstr "型別為「Dictionary[%2$s, %3$s]」的字典不能使用型別「%1$s」的值。"
+
+msgctxt "GDScript Error"
+msgid "Cannot assign a new value to a constant."
+msgstr "無法為常數指派新值。→ 修正：常數不可修改，請改用 var。"
+
+msgctxt "GDScript Error"
+msgid "Cannot assign a new value to a read-only property."
+msgstr "無法為唯讀屬性指派新值。"
+
+msgctxt "GDScript Error"
+msgid "Invalid operands \"%s\" and \"%s\" for assignment operator."
+msgstr "指派運算子的運算元「%s」與「%s」無效。"
+
+msgctxt "GDScript Error"
+msgid "Value of type \"%s\" cannot be assigned to a variable of type \"%s\"."
+msgstr "型別「%s」的值無法指派給型別「%s」的變數。"
+
+msgctxt "GDScript Error"
+msgid "%s in operator %s."
+msgstr "運算子 %2$s 的%1$s。"
+
+msgctxt "GDScript Error"
+msgid "Invalid operands to operator %s, %s and %s."
+msgstr "運算子 %s 的運算元無效：%s 與 %s。"
+
+msgctxt "GDScript Error"
+msgid "Invalid operands \"%s\" and \"%s\" for \"%s\" operator."
+msgstr "「%3$s」運算子的運算元「%1$s」與「%2$s」無效。"
+
+msgctxt "GDScript Error"
+msgid "Invalid constructor \"Object()\", use \"Object.new()\" instead."
+msgstr "無效的建構函式「Object()」，請改用「Object.new()」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument for \"%s()\" constructor: argument %d should be \"%s\" but is \"%s\"."
+msgstr "「%s()」建構函式的引數無效：第 %d 個引數應為「%s」，但實際是「%s」。"
+
+msgctxt "GDScript Error"
+msgid "No constructor of \"%s\" matches the signature \"%s\"."
+msgstr "「%s」沒有符合簽章「%s」的建構函式。"
+
+msgctxt "GDScript Error"
+msgid "Too many arguments for \"%s()\" constructor. Received %d but expected %d."
+msgstr "「%s()」建構函式的引數過多。收到 %d 個，預期 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Too few arguments for \"%s()\" constructor. Received %d but expected %d."
+msgstr "「%s()」建構函式的引數過少。收到 %d 個，預期 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Cannot get return value of call to \"%s()\" because it returns \"void\"."
+msgstr "無法取得「%s()」呼叫的回傳值，因為它回傳「void」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument for \"%s()\" function: %s"
+msgstr "「%s()」函式的引數無效：%s"
+
+msgctxt "GDScript Error"
+msgid "Invalid argument for \"%s()\" function: argument %d should be \"%s\" but is \"%s\"."
+msgstr "「%s()」函式的引數無效：第 %d 個引數應為「%s」，但實際是「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid call for function \"%s\"."
+msgstr "函式「%s」的呼叫無效。"
+
+msgctxt "GDScript Error"
+msgid "Too many arguments for \"%s()\" call. Expected at most %d but received %d."
+msgstr "「%s()」呼叫的引數過多。最多接受 %d 個，但收到 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Too few arguments for \"%s()\" call. Expected at least %d but received %d."
+msgstr "「%s()」呼叫的引數過少。至少需要 %d 個，但只收到 %d 個。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use `super()` inside a lambda."
+msgstr "Lambda 內不能使用 `super()`。"
+
+msgctxt "GDScript Error"
+msgid "Cannot construct native class \"%s\" because it is an engine singleton."
+msgstr "無法建構原生類別「%s」，因為它是引擎單例。"
+
+msgctxt "GDScript Error"
+msgid "Cannot construct abstract class \"%s\"."
+msgstr "無法建構抽象類別「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call the parent class' virtual function \"%s()\" because it hasn't been defined."
+msgstr "無法呼叫父類別的虛擬函式「%s()」，因為它尚未定義。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call the parent class' abstract function \"%s()\" because it hasn't been defined."
+msgstr "無法呼叫父類別的抽象函式「%s()」，因為它尚未定義。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call non-static function \"%s()\" from the static function \"%s()\"."
+msgstr "無法從靜態函式「%2$s()」呼叫非靜態函式「%1$s()」。→ 修正：把呼叫端改成非靜態，或把被呼叫的函式改成 static。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call non-static function \"%s()\" from a static variable initializer."
+msgstr "無法從靜態變數初始值呼叫非靜態函式「%s()」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call non-static function \"%s()\" on the class \"%s\" directly. Make an instance instead."
+msgstr "無法直接在類別「%2$s」上呼叫非靜態函式「%1$s()」。請先建立實例。→ 修正：例如 %2$s.new().%1$s()"
+
+msgctxt "GDScript Error"
+msgid "Enums only have Dictionary built-in methods. Function \"%s()\" does not exist for enum \"%s\"."
+msgstr "列舉只有 Dictionary 的內建方法。列舉「%2$s」沒有函式「%1$s()」。"
+
+msgctxt "GDScript Error"
+msgid "The native enum \"%s\" does not behave like Dictionary and does not have methods of its own."
+msgstr "原生列舉「%s」的行為不像 Dictionary，也沒有自己的方法。"
+
+msgctxt "GDScript Error"
+msgid "Name \"%s\" is a Callable. You can call it with \"%s.call()\" instead."
+msgstr "名稱「%s」是 Callable。可改用「%s.call()」呼叫。"
+
+msgctxt "GDScript Error"
+msgid "Name \"%s\" called as a function but is a \"%s\"."
+msgstr "名稱「%s」被當作函式呼叫，但它是「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Function \"%s()\" not found in base %s.%s"
+msgstr "在基底 %2$s.%3$s 中找不到函式「%1$s()」。→ 修正：檢查拼字，或確認該物件的型別有此函式。"
+
+msgctxt "GDScript Error"
+msgid "Function \"%s()\" not found in base %s."
+msgstr "在基底 %2$s 中找不到函式「%1$s()」。→ 修正：檢查拼字，或確認該物件的型別有此函式。"
+
+msgctxt "GDScript Error"
+msgid "Static function \"%s()\" not found in base \"%s\"."
+msgstr "在基底「%2$s」中找不到靜態函式「%1$s()」。"
+
+msgctxt "GDScript Error"
+msgid "Function \"%s()\" is a coroutine, so it must be called with \"await\"."
+msgstr "函式「%1$s()」是協程，必須使用「await」呼叫。→ 修正：改寫成 await %1$s()"
+
+msgctxt "GDScript Error"
+msgid "Invalid cast. Cannot convert from \"%s\" to \"%s\"."
+msgstr "無效的轉型。無法從「%s」轉換為「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Key \"%s\" was already used in this dictionary (at line %d)."
+msgstr "鍵「%s」已在此字典中使用過（第 %d 行）。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use shorthand \"get_node()\" notation (\"%c\") on a class that isn't a node."
+msgstr "不是節點的類別上不能使用「get_node()」簡寫（「%c」）。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use shorthand \"get_node()\" notation (\"%c\") in a static function."
+msgstr "靜態函式中不能使用「get_node()」簡寫（「%c」）。"
+
+msgctxt "GDScript Error"
+msgid "Could not find script for class \"%s\"."
+msgstr "找不到類別「%s」的腳本。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve class \"%s\", because of a parser error."
+msgstr "因為解析錯誤，無法解析類別「%s」。→ 修正：先修正該腳本中的錯誤。"
+
+msgctxt "GDScript Error"
+msgid "Parser bug (please report): Could not find external parser for class \"%s\". (%s)"
+msgstr "解析器錯誤（請回報）：找不到類別「%s」的外部解析器。（%s）"
+
+msgctxt "GDScript Error"
+msgid "Error while getting cache for script \"%s\"."
+msgstr "取得腳本「%s」的快取時發生錯誤。"
+
+msgctxt "GDScript Error"
+msgid "Cannot get property from enum value."
+msgstr "無法從列舉值取得屬性。"
+
+msgctxt "GDScript Error"
+msgid "Cannot find member \"%s\" in base \"%s\".%s"
+msgstr "在基底「%2$s」中找不到成員「%1$s」。→ 修正：檢查拼字，或確認該型別有此屬性。%3$s"
+
+msgctxt "GDScript Error"
+msgid "Cannot find member \"%s\" in base \"%s\"."
+msgstr "在基底「%2$s」中找不到成員「%1$s」。→ 修正：檢查拼字，或確認該型別有此屬性。"
+
+msgctxt "GDScript Error"
+msgid "Cannot get property \"%s\" on a null object."
+msgstr "無法對 null 物件取得屬性「%s」。→ 修正：使用前先確認物件不是 null。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use another enum element before it was declared."
+msgstr "宣告前不能使用另一個列舉元素。"
+
+msgctxt "GDScript Error"
+msgid "Cannot access %s \"%s\" from the static function \"%s()\"."
+msgstr "無法從靜態函式「%3$s()」存取%1$s「%2$s」。→ 修正：把函式改成非靜態，或把成員改成 static。"
+
+msgctxt "GDScript Error"
+msgid "Cannot access %s \"%s\" from a static variable initializer."
+msgstr "無法從靜態變數初始值存取%s「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Builtin type cannot be used as a name on its own."
+msgstr "內建型別不能單獨作為名稱使用。"
+
+msgctxt "GDScript Error"
+msgid "Global enum \"%s\" cannot be used on its own."
+msgstr "全域列舉「%s」不能單獨使用。"
+
+msgctxt "GDScript Error"
+msgid "Identifier \"%s\" not declared in the current scope.%s"
+msgstr "識別字「%1$s」未在目前範圍宣告。→ 修正：檢查拼字，或先用 var／const 宣告。%2$s"
+
+msgctxt "GDScript Error"
+msgid "Identifier \"%s\" not declared in the current scope."
+msgstr "識別字「%s」未在目前範圍宣告。→ 修正：檢查拼字，或先用 var／const 宣告。"
+
+msgctxt "GDScript Error"
+msgid "Preloaded path must be a constant string."
+msgstr "預載入的路徑必須是常數字串。"
+
+msgctxt "GDScript Error"
+msgid "Preload file \"%s\" has no resource loaders (unrecognized file extension)."
+msgstr "預載入的檔案「%s」沒有資源載入器（無法辨識的副檔名）。"
+
+msgctxt "GDScript Error"
+msgid "Preload file \"%s\" does not exist."
+msgstr "預載入的檔案「%s」不存在。→ 修正：檢查路徑與檔名是否正確。"
+
+msgctxt "GDScript Error"
+msgid "Could not preload resource script \"%s\"."
+msgstr "無法預載入資源腳本「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Could not preload resource file \"%s\"."
+msgstr "無法預載入資源檔案「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Type \"%s\" in base \"%s\" cannot be used on its own."
+msgstr "基底「%2$s」中的型別「%1$s」不能單獨使用。"
+
+msgctxt "GDScript Error"
+msgid "Cannot get index \"%s\" from \"%s\"."
+msgstr "無法從「%2$s」取得索引「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid index type \"%s\" for a base of type \"%s\"."
+msgstr "型別「%2$s」的基底不能使用索引型別「%1$s」。"
+
+msgctxt "GDScript Error"
+msgid "Only \"String\" or \"StringName\" can be used as index for type \"%s\", but received \"%s\"."
+msgstr "型別「%s」只能使用「String」或「StringName」作為索引，但收到「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use subscript operator on a base of type \"%s\"."
+msgstr "無法對型別「%s」的基底使用下標運算子。"
+
+msgctxt "GDScript Error"
+msgid "Expression is of type \"%s\" so it can't be of type \"%s\"."
+msgstr "運算式的型別是「%s」，因此不可能是型別「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Invalid operand of type \"%s\" for unary operator \"%s\"."
+msgstr "型別「%s」的運算元不能用於單元運算子「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Could not find script \"%s\"."
+msgstr "找不到腳本「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Could not resolve script \"%s\"."
+msgstr "無法解析腳本「%s」。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call function on enum value."
+msgstr "無法對列舉值呼叫函式。"
+
+msgctxt "GDScript Error"
+msgid "Cannot call non-const Dictionary function \"%s()\" on enum \"%s\"."
+msgstr "無法對列舉「%2$s」呼叫非 const 的 Dictionary 函式「%1$s()」。"
+
+msgctxt "GDScript Error"
+msgid "Native class %s used in script doesn't exist or isn't exposed."
+msgstr "腳本中使用的原生類別 %s 不存在或未公開。"
+
+msgctxt "GDScript Error"
+msgid "Class \"%s\" cannot be constructed as it is based on abstract native class \"%s\"."
+msgstr "類別「%s」無法建構，因為它以抽象原生類別「%s」為基底。"
+
+msgctxt "GDScript Error"
+msgid "Script \"%s\" cannot be constructed as it is based on abstract native class \"%s\"."
+msgstr "腳本「%s」無法建構，因為它以抽象原生類別「%s」為基底。"
+
+msgctxt "GDScript Error"
+msgid "Native class \"%s\" cannot be constructed as it is abstract."
+msgstr "原生類別「%s」是抽象的，無法建構。"
+
+msgctxt "GDScript Error"
+msgid "Member \"%s\" is not a function."
+msgstr "成員「%s」不是函式。"
+
+msgctxt "GDScript Error"
+msgid "Closing \"%c\" doesn't have an opening counterpart."
+msgstr "結尾的「%c」沒有對應的起始括號。→ 修正：檢查是否多寫了括號，或少寫了前面的括號。"
+
+msgctxt "GDScript Error"
+msgid "Closing \"%c\" doesn't match the opening \"%c\"."
+msgstr "結尾的「%c」與起始的「%c」不相符。→ 修正：檢查括號配對是否正確。"
+
+msgctxt "GDScript Error"
+msgid "Expected annotation identifier after \"@\"."
+msgstr "「@」後必須接註解識別字。"
+
+msgctxt "GDScript Error"
+msgid "Identifier \"%s\" is visually similar to the GDScript keyword \"%s\" and thus not allowed."
+msgstr "識別字「%s」與 GDScript 關鍵字「%s」外觀相近，因此不允許使用。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected underscore after \"0%c\"."
+msgstr "「0%c」後出現不該有的底線。"
+
+msgctxt "GDScript Error"
+msgid "Multiple underscores cannot be adjacent in a numeric literal."
+msgstr "數字字面值中不能連續使用多個底線。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use a decimal point twice in a number."
+msgstr "數字中不能使用兩次小數點。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use a decimal point in a hexadecimal number."
+msgstr "十六進位數字中不能使用小數點。"
+
+msgctxt "GDScript Error"
+msgid "Cannot use a decimal point in a binary number."
+msgstr "二進位數字中不能使用小數點。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected underscore after decimal point."
+msgstr "小數點後出現不該有的底線。"
+
+msgctxt "GDScript Error"
+msgid "Expected exponent value after \"e\"."
+msgstr "「e」後必須接指數值。"
+
+msgctxt "GDScript Error"
+msgid "Expected %s digit after \"0%c\"."
+msgstr "「0%2$c」後必須接%1$s位數字。"
+
+msgctxt "GDScript Error"
+msgid "Invalid numeric notation."
+msgstr "無效的數字表示法。"
+
+msgctxt "GDScript Error"
+msgid "Unterminated string."
+msgstr "字串沒有結尾。→ 修正：檢查是否少了結尾的引號。"
+
+msgctxt "GDScript Error"
+msgid "Invisible text direction control character present in the string, use regular string literal instead of r-string."
+msgstr "字串中含有不可見的文字方向控制字元，請使用一般字串字面值，不要使用 r 字串。"
+
+msgctxt "GDScript Error"
+msgid "Invisible text direction control character present in the string, escape it (\"\\u"
+msgstr "字串中含有不可見的文字方向控制字元，請將它跳脫（例如 \"\\u202E\"）。"
+
+msgctxt "GDScript Error"
+msgid "Invalid hexadecimal digit in unicode escape sequence."
+msgstr "Unicode 跳脫序列中有無效的十六進位數字。"
+
+msgctxt "GDScript Error"
+msgid "Invalid escape in string."
+msgstr "字串中有無效的跳脫序列。→ 修正：反斜線後只能接 n、t、r、\\、\" 等有效跳脫字元；若要輸入反斜線請寫成 \\\\。"
+
+msgctxt "GDScript Error"
+msgid "Invalid UTF-16 sequence in string, unpaired lead surrogate."
+msgstr "字串中有無效的 UTF-16 序列：前導代理項沒有配對。"
+
+msgctxt "GDScript Error"
+msgid "Invalid UTF-16 sequence in string, unpaired trail surrogate."
+msgstr "字串中有無效的 UTF-16 序列：尾隨代理項沒有配對。"
+
+msgctxt "GDScript Error"
+msgid "Invalid UTF-16 sequence in string, unpaired lead surrogate"
+msgstr "字串中有無效的 UTF-16 序列：前導代理項沒有配對"
+
+msgctxt "GDScript Error"
+msgid "Stray carriage return character in source code."
+msgstr "原始碼中有多餘的歸位字元（CR）。"
+
+msgctxt "GDScript Error"
+msgid "Mixed use of tabs and spaces for indentation."
+msgstr "縮排同時混用了 Tab 與空格。→ 修正：整份腳本統一使用 Tab 或空格。"
+
+msgctxt "GDScript Error"
+msgid "Used %s character for indentation instead of %s as used before in the file."
+msgstr "此處使用了%s縮排，但檔案先前使用的是%s。→ 修正：整份腳本統一縮排字元。"
+
+msgctxt "GDScript Error"
+msgid "Tokenizer bug: trying to dedent without previous indent."
+msgstr "解析器錯誤：沒有先前縮排卻嘗試取消縮排。"
+
+msgctxt "GDScript Error"
+msgid "Unindent doesn't match the previous indentation level."
+msgstr "取消縮排與先前的縮排層級不符。→ 修正：讓此行的縮排與上方某一層相同。"
+
+msgctxt "GDScript Error"
+msgid "Unexpected carriage return character."
+msgstr "出現不該有的歸位字元（CR）。"
+
+msgctxt "GDScript Error"
+msgid "Expected new line after \"\\\"."
+msgstr "「\\」後必須換行。"
+
+msgctxt "GDScript Error"
+msgid "Invalid white space character U+%04X."
+msgstr "無效的空白字元 U+%04X。→ 修正：刪除該字元，或改用一般空格。"
+
+msgctxt "GDScript Error"
+msgid "Invalid character \"%c\" (U+%04X)."
+msgstr "無效的字元「%c」（U+%04X）。→ 修正：刪除該字元；若是全形符號（例如全形括號或冒號），請改成半形。"
+
+msgctxt "GDScript Error Arg"
+msgid "function declaration"
+msgstr "函式宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "setter declaration"
+msgstr "setter 宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "getter declaration"
+msgstr "getter 宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "lambda declaration"
+msgstr "Lambda 宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "\"for\" block"
+msgstr "「for」區塊"
+
+msgctxt "GDScript Error Arg"
+msgid "\"if\" block"
+msgstr "「if」區塊"
+
+msgctxt "GDScript Error Arg"
+msgid "\"elif\" block"
+msgstr "「elif」區塊"
+
+msgctxt "GDScript Error Arg"
+msgid "\"else\" block"
+msgstr "「else」區塊"
+
+msgctxt "GDScript Error Arg"
+msgid "\"while\" block"
+msgstr "「while」區塊"
+
+msgctxt "GDScript Error Arg"
+msgid "match pattern block"
+msgstr "match 模式區塊"
+
+msgctxt "GDScript Error Arg"
+msgid "enum name"
+msgstr "列舉名稱"
+
+msgctxt "GDScript Error Arg"
+msgid "\"enum\""
+msgstr "「enum」"
+
+msgctxt "GDScript Error Arg"
+msgid "function"
+msgstr "函式"
+
+msgctxt "GDScript Error Arg"
+msgid "signal"
+msgstr "訊號"
+
+msgctxt "GDScript Error Arg"
+msgid "lambda"
+msgstr "Lambda"
+
+msgctxt "GDScript Error Arg"
+msgid "bodyless function declaration"
+msgstr "無本體的函式宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "class_name statement"
+msgstr "class_name 陳述式"
+
+msgctxt "GDScript Error Arg"
+msgid "constant declaration"
+msgstr "常數宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "expression"
+msgstr "運算式"
+
+msgctxt "GDScript Error Arg"
+msgid "property declaration"
+msgstr "屬性宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "return statement"
+msgstr "return 陳述式"
+
+msgctxt "GDScript Error Arg"
+msgid "signal declaration"
+msgstr "訊號宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "superclass"
+msgstr "父類別"
+
+msgctxt "GDScript Error Arg"
+msgid "variable declaration"
+msgstr "變數宣告"
+
+msgctxt "GDScript Error Arg"
+msgid "\"assert\""
+msgstr "「assert」"
+
+msgctxt "GDScript Error Arg"
+msgid "\"break\""
+msgstr "「break」"
+
+msgctxt "GDScript Error Arg"
+msgid "\"breakpoint\""
+msgstr "「breakpoint」"
+
+msgctxt "GDScript Error Arg"
+msgid "\"continue\""
+msgstr "「continue」"
+
+msgctxt "GDScript Error Arg"
+msgid "\"pass\""
+msgstr "「pass」"
+
+msgctxt "GDScript Error Arg"
+msgid "variable"
+msgstr "變數"
+
+msgctxt "GDScript Error Arg"
+msgid "constant"
+msgstr "常數"
+
+msgctxt "GDScript Error Arg"
+msgid "class"
+msgstr "類別"
+
+msgctxt "GDScript Error Arg"
+msgid "enum"
+msgstr "列舉"
+
+msgctxt "GDScript Error Arg"
+msgid "parameter"
+msgstr "參數"
+
+msgctxt "GDScript Error Arg"
+msgid "Variable"
+msgstr "變數"
+
+msgctxt "GDScript Error Arg"
+msgid "Constant"
+msgstr "常數"
+
+msgctxt "GDScript Error Arg"
+msgid "Class"
+msgstr "類別"
+
+msgctxt "GDScript Error Arg"
+msgid "Enum"
+msgstr "列舉"
+
+msgctxt "GDScript Error Arg"
+msgid "Parameter"
+msgstr "參數"
+
+msgctxt "GDScript Error Arg"
+msgid "Function"
+msgstr "函式"
+
+msgctxt "GDScript Error Arg"
+msgid "Signal"
+msgstr "訊號"
+
+msgctxt "GDScript Error Arg"
+msgid "static variable"
+msgstr "靜態變數"
+
+msgctxt "GDScript Error Arg"
+msgid "static function"
+msgstr "靜態函式"
+
+msgctxt "GDScript Error Arg"
+msgid "pattern guard"
+msgstr "模式守衛"
+
+msgctxt "GDScript Error Arg"
+msgid "patterns"
+msgstr "模式"
+
+msgctxt "GDScript Error Arg"
+msgid " or \"when\""
+msgstr "（或「when」）"
+
+msgctxt "GDScript Error Arg"
+msgid "local variable"
+msgstr "區域變數"
+
+msgctxt "GDScript Error Arg"
+msgid "local constant"
+msgstr "區域常數"
+
+msgctxt "GDScript Error Arg"
+msgid "for loop iterator"
+msgstr "for 迴圈變數"
+
+msgctxt "GDScript Error Arg"
+msgid "enum value"
+msgstr "列舉值"
+
+msgctxt "GDScript Error Arg"
+msgid "method"
+msgstr "方法"
+
+msgctxt "GDScript Error Arg"
+msgid "property"
+msgstr "屬性"
+
+msgctxt "GDScript Error Arg"
+msgid "member"
+msgstr "成員"
+
+msgctxt "GDScript Error Arg"
+msgid "tabs"
+msgstr "Tab"
+
+msgctxt "GDScript Error Arg"
+msgid "spaces"
+msgstr "空格"
+
+msgctxt "GDScript Error Arg"
+msgid "tab"
+msgstr "Tab"
+
+msgctxt "GDScript Error Arg"
+msgid "space"
+msgstr "空格"
+
+msgctxt "GDScript Error Arg"
+msgid "Invalid operands"
+msgstr "運算元無效"
+
+msgctxt "GDScript Error Arg"
+msgid "invalid operands"
+msgstr "運算元無效"
+
+msgctxt "GDScript Error Arg"
+msgid "convert"
+msgstr "轉換"
+
+msgctxt "GDScript Error Arg"
+msgid "cast"
+msgstr "轉型"
+
+msgctxt "GDScript Error Arg"
+msgid "assign"
+msgstr "指派"
+
+msgctxt "GDScript Error Arg"
+msgid "pass"
+msgstr "傳遞"
+
+msgctxt "GDScript Error Arg"
+msgid "return"
+msgstr "回傳"
+
+msgctxt "GDScript Error Arg"
+msgid "hexadecimal"
+msgstr "十六進位"
+
+msgctxt "GDScript Error Arg"
+msgid "binary"
+msgstr "二進位"
+
+msgctxt "GDScript Error Arg"
+msgid "static"
+msgstr "靜態"
+
+msgctxt "GDScript Error Arg"
+msgid "at least one"
+msgstr "至少一個"
+
+msgctxt "GDScript Error Arg"
+msgid "one"
+msgstr "一個"

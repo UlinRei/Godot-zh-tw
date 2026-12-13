@@ -36,6 +36,7 @@
 
 #ifdef TOOLS_ENABLED
 #include "editor/gdscript_docgen.h"
+#include "editor/gdscript_error_translator.h"
 #include "editor/script_templates/templates.gen.h"
 #endif
 
@@ -172,7 +173,11 @@ bool GDScriptLanguage::validate(const String &p_script, const String &p_path, Li
 				e.path = p_path;
 				e.line = pe.start_line;
 				e.column = pe.start_column;
+				#ifdef TOOLS_ENABLED
+				e.message = GDScriptErrorTranslator::translate(pe.message);
+#else
 				e.message = pe.message;
+#endif
 				r_errors->push_back(e);
 			}
 
@@ -183,7 +188,11 @@ bool GDScriptLanguage::validate(const String &p_script, const String &p_path, Li
 					e.path = E.key;
 					e.line = pe.start_line;
 					e.column = pe.start_column;
-					e.message = pe.message;
+					#ifdef TOOLS_ENABLED
+				e.message = GDScriptErrorTranslator::translate(pe.message);
+#else
+				e.message = pe.message;
+#endif
 					r_errors->push_back(e);
 				}
 			}
