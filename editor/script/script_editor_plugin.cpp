@@ -1595,7 +1595,7 @@ static void _find_changed_scripts_for_external_editor(Node *p_base, Node *p_curr
 }
 
 void DocumentEditorContainer::_update_modified_scripts_for_external_editor(Ref<Script> p_for_script) {
-	bool use_external_editor = bool(EDITOR_GET("text_editor/external/use_external_editor"));
+	bool use_external_editor = bool(EDITOR_GET("text_editor/external/use_external_editor")) && !String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty();
 
 	ERR_FAIL_NULL(get_tree());
 
@@ -2497,13 +2497,35 @@ bool DocumentEditorContainer::edit(const Ref<Resource> &p_resource, int p_line, 
 		return false;
 	}
 
+	// 勾選外部編輯器但未指定執行路徑時，沿用 .NET 設定的外部編輯器（如 Rider）開啟；.NET 也未設定則維持內建編輯器。
+	if (!use_external_editor && scr.is_valid() && !scr->is_built_in() &&
+			bool(EDITOR_GET("text_editor/external/use_external_editor")) &&
+			String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty() &&
+			!EditorNode::get_singleton()->is_changing_scene() &&
+			p_resource->get_path().is_resource_file()) {
+		for (int i = 0; i < ScriptServer::get_language_count(); i++) {
+			ScriptLanguage *lang = ScriptServer::get_language(i);
+			if (lang->get_name() == "C#" && lang->overrides_external_editor()) {
+				if (lang->open_in_external_editor(scr, p_line >= 0 ? p_line : 0, p_col) == OK) {
+					return false;
+				}
+				break;
+			}
+		}
+	}
+
 	if (use_external_editor &&
 			(EditorDebuggerNode::get_singleton()->get_dump_stack_script() != p_resource || (EditorDebuggerNode::get_singleton()->get_debug_with_external_editor() && scr.is_valid())) &&
 			p_resource->get_path().is_resource_file()) {
 		if (ScriptEditorPlugin::open_in_external_editor(ProjectSettings::get_singleton()->globalize_path(p_resource->get_path()), p_line, p_col)) {
 			return false;
 		} else {
-			ERR_PRINT("Couldn't open external text editor, falling back to the internal editor. Review your `text_editor/external/` editor settings.");
+			// 只提示一次，避免外部編輯器設定不完整時每次開啟腳本都洗版。
+			static bool external_editor_warned = false;
+			if (!external_editor_warned) {
+				external_editor_warned = true;
+				WARN_PRINT("Couldn't open external text editor, falling back to the internal editor. Review your `text_editor/external/` editor settings.");
+			}
 		}
 	}
 
@@ -2607,6 +2629,7 @@ bool DocumentEditorContainer::edit(const Ref<Resource> &p_resource, int p_line, 
 	if (TextEditorBase *teb = Object::cast_to<TextEditorBase>(seb)) {
 		// Syntax highlighting.
 		bool highlighter_set = false;
+		bool use_standard_highlighter = false;
 		for (int i = 0; i < syntax_highlighters.size(); i++) {
 			Ref<EditorSyntaxHighlighter> highlighter = syntax_highlighters[i]->_create();
 			if (highlighter.is_null()) {
@@ -2641,6 +2664,10 @@ bool DocumentEditorContainer::edit(const Ref<Resource> &p_resource, int p_line, 
 				highlighter_set = true;
 			}
 		}
+		if (!highlighter_set && scr.is_valid()) {
+			use_standard_highlighter = true;
+			teb->set_standard_syntax_highlighter(scr->get_language());
+		}
 
 		teb->set_tooltip_request_func(callable_mp(this, &DocumentEditorContainer::_get_debug_tooltip));
 
@@ -2658,6 +2685,9 @@ bool DocumentEditorContainer::edit(const Ref<Resource> &p_resource, int p_line, 
 
 		if (script_editor_cache->has_section(p_resource->get_path())) {
 			teb->set_edit_state(script_editor_cache->get_value(p_resource->get_path(), "state"), p_grab_focus);
+			if (use_standard_highlighter) {
+				teb->set_standard_syntax_highlighter(scr->get_language());
+			}
 			if (ScriptTextEditor *ste = Object::cast_to<ScriptTextEditor>(teb)) {
 				ste->store_previous_state();
 			}
@@ -4361,7 +4391,8 @@ void ScriptEditor::_update_margins() {
 }
 
 void ScriptEditor::_apply_editor_settings() {
-	external_editor_active = EDITOR_GET("text_editor/external/use_external_editor");
+	// 未指定執行路徑時，即使勾選外部編輯器也維持使用內建編輯器。
+	external_editor_active = bool(EDITOR_GET("text_editor/external/use_external_editor")) && !String(EDITOR_GET("text_editor/external/exec_path")).strip_edges().is_empty();
 	set_allow_switch_screen(!bool(EDITOR_GET("text_editor/behavior/navigation/stay_in_script_editor_on_node_selected")));
 }
 

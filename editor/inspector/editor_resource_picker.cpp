@@ -31,6 +31,8 @@
 #include "editor_resource_picker.h"
 
 #include "core/input/input.h"
+#include "core/io/dir_access.h"
+#include "core/io/file_access.h"
 #include "core/io/resource_loader.h"
 #include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
@@ -41,6 +43,7 @@
 #include "editor/docks/scene_tree_dock.h"
 #include "editor/editor_node.h"
 #include "editor/editor_string_names.h"
+#include "editor/file_system/editor_file_system.h"
 #include "editor/gui/editor_file_dialog.h"
 #include "editor/gui/editor_quick_open_dialog.h"
 #include "editor/inspector/editor_inspector.h"
@@ -297,6 +300,108 @@ void EditorResourcePicker::_update_menu() {
 	edit_menu->popup();
 }
 
+bool EditorResourcePicker::_is_font_picker() const {
+	for (int i = 0; i < base_type.get_slice_count(","); i++) {
+		const String base = base_type.get_slicec(',', i);
+		if (base == "Font" || base == "FontFile") {
+			return true;
+		}
+	}
+	return false;
+}
+
+static String _get_font_library_display_name(const String &p_file) {
+	static const char *const families[][2] = {
+		{ "GenSekiGothic2TW", "源石黑體 GenSekiGothic" },
+		{ "GenYoMin2TW", "源雲明體 GenYoMin" },
+		{ "NotoSansTC", "Noto Sans TC" },
+		{ "NotoSerifTC", "Noto Serif TC" },
+		{ "jf-openhuninn", "粉圓體 jf-openhuninn" },
+		{ "Cubic11", "俐方體 11 號 Cubic 11" },
+		{ "LXGWWenKaiTC", "霞鶩文楷 LXGW WenKai" },
+	};
+	const String base = p_file.get_basename();
+	for (const auto &family : families) {
+		const String prefix = String::utf8(family[0]);
+		if (!base.begins_with(prefix)) {
+			continue;
+		}
+		String suffix = base.substr(prefix.length());
+		if (suffix == "-M" || suffix == "-Medium") {
+			suffix = " Medium";
+		} else if (suffix == "-R" || suffix == "-Regular") {
+			suffix = " Regular";
+		} else if (suffix == "-B") {
+			suffix = " Bold";
+		} else {
+			suffix = "";
+		}
+		return String::utf8(family[1]) + suffix;
+	}
+	return base;
+}
+
+void EditorResourcePicker::_add_font_library_submenu() {
+	font_library_files.clear();
+
+	const String library_dir = OS::get_singleton()->get_executable_path().get_base_dir().path_join("Fonts");
+	Ref<DirAccess> da = DirAccess::open(library_dir);
+	if (da.is_null()) {
+		return;
+	}
+
+	Vector<String> files;
+	da->list_dir_begin();
+	for (String f = da->get_next(); !f.is_empty(); f = da->get_next()) {
+		const String ext = f.get_extension().to_lower();
+		if (!da->current_is_dir() && (ext == "ttf" || ext == "otf" || ext == "ttc" || ext == "woff" || ext == "woff2")) {
+			files.push_back(f);
+		}
+	}
+	da->list_dir_end();
+	if (files.is_empty()) {
+		return;
+	}
+	files.sort();
+
+	PopupMenu *library_menu = memnew(PopupMenu);
+	for (int i = 0; i < files.size(); i++) {
+		font_library_files.push_back(library_dir.path_join(files[i]));
+		library_menu->add_item(_get_font_library_display_name(files[i]), i);
+		library_menu->set_item_tooltip(-1, files[i]);
+	}
+	library_menu->connect(SceneStringName(id_pressed), callable_mp(this, &EditorResourcePicker::_font_library_selected));
+
+	edit_menu->add_submenu_node_item(TTR("Built-in Font Library"), library_menu);
+	edit_menu->set_item_tooltip(-1, TTR("Choose a font bundled with the editor. The font file is copied into the project (res://fonts/), so only the fonts you use are exported."));
+}
+
+void EditorResourcePicker::_font_library_selected(int p_index) {
+	ERR_FAIL_INDEX(p_index, font_library_files.size());
+	const String source = font_library_files[p_index];
+
+	const String target_dir = "res://fonts";
+	Ref<DirAccess> project_dir = DirAccess::create(DirAccess::ACCESS_RESOURCES);
+	if (!project_dir->dir_exists(target_dir)) {
+		ERR_FAIL_COND_MSG(project_dir->make_dir_recursive(target_dir) != OK, "Couldn't create the fonts folder in the project.");
+	}
+
+	const String target = target_dir.path_join(source.get_file());
+	if (!FileAccess::exists(target)) {
+		ERR_FAIL_COND_MSG(project_dir->copy(source, target) != OK, vformat("Couldn't copy the font '%s' into the project.", source.get_file()));
+	}
+
+	EditorFileSystem *efs = EditorFileSystem::get_singleton();
+	if (!FileAccess::exists(target + ".import")) {
+		efs->update_file(target);
+		Vector<String> to_import;
+		to_import.push_back(target);
+		efs->reimport_files(to_import);
+	}
+
+	_file_selected(target);
+}
+
 void EditorResourcePicker::_update_menu_items() {
 	_ensure_resource_menu();
 	edit_menu->clear();
@@ -311,6 +416,11 @@ void EditorResourcePicker::_update_menu_items() {
 
 		// Add an option to load a resource from a file using the regular file dialog.
 		edit_menu->add_icon_item(get_editor_theme_icon(SNAME("Load")), TTR("Load..."), OBJ_MENU_LOAD);
+
+		// 字體類資源：提供內建字體庫選單。
+		if (_is_font_picker()) {
+			_add_font_library_submenu();
+		}
 	}
 
 	// Add options for changing existing value of the resource.

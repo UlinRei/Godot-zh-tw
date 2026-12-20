@@ -34,6 +34,11 @@ namespace GodotTools.Ides.Rider
 
         public static void InitializeIfNeeded(ExternalEditorId editor)
         {
+            TryInitializeIfNeeded(editor);
+        }
+
+        public static bool TryInitializeIfNeeded(ExternalEditorId editor)
+        {
             var editorSettings = EditorInterface.Singleton.GetEditorSettings();
             if (!editorSettings.HasSetting(EditorPathSettingName))
             {
@@ -51,18 +56,19 @@ namespace GodotTools.Ides.Rider
             if (File.Exists(editorPath) && IsMatch(editor, editorPath))
             {
                 Globals.EditorDef(EditorPathSettingName, editorPath);
-                return;
+                return true;
             }
 
             var paths = RiderPathLocator.GetAllRiderPaths().Where(info => IsMatch(editor, info.Path)).ToArray();
             if (paths.Length == 0)
             {
-                return;
+                return false;
             }
 
             string newPath = paths.Last().Path;
             Globals.EditorDef(EditorPathSettingName, newPath);
             editorSettings.SetSetting(EditorPathSettingName, newPath);
+            return true;
         }
 
         private static bool IsMatch(ExternalEditorId editorId, string path)

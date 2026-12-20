@@ -32,6 +32,7 @@
 
 #include "core/config/engine.h"
 #include "core/config/project_settings.h"
+#include "core/object/class_db.h"
 #include "core/input/input.h"
 #include "core/io/config_file.h"
 #include "core/io/dir_access.h"
@@ -1894,6 +1895,14 @@ ProjectManager::ProjectManager() {
 		footer_bar->add_child(update_label);
 		update_label->connect("offline_clicked", callable_mp(this, &ProjectManager::_show_quick_settings));
 #endif
+
+		// 自訂版更新提示由獨立模組提供；模組不存在時不會顯示，引擎端沒有編譯期相依。
+		if (ClassDB::class_exists("ZhTwUpdateButton")) {
+			Control *custom_update_button = Object::cast_to<Control>(ClassDB::instantiate("ZhTwUpdateButton"));
+			if (custom_update_button) {
+				footer_bar->add_child(custom_update_button);
+			}
+		}
 
 		EditorVersionButton *version_btn = memnew(EditorVersionButton(EditorVersionButton::FORMAT_WITH_BUILD));
 		// Fade the version label to be less prominent, but still readable.

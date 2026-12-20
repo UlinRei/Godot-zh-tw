@@ -200,7 +200,16 @@ void ScriptCreateDialog::config(const String &p_base_name, const String &p_base_
 	parent_name->deselect();
 	built_in_name->set_text("");
 
-	file_path->set_text(p_base_path);
+	// 新增腳本時沿用上一次使用的資料夾，不必每次手動調整預設路徑。
+	String base_path = p_base_path;
+	if (!p_base_path.is_empty()) {
+		const String last_dir = EditorSettings::get_singleton()->get_project_metadata("script_setup", "last_script_dir", "");
+		if (!last_dir.is_empty() && DirAccess::dir_exists_absolute(last_dir)) {
+			base_path = last_dir.path_join(p_base_path.get_file());
+		}
+	}
+
+	file_path->set_text(base_path);
 	file_path->deselect();
 
 	built_in_enabled = p_built_in_enabled;
@@ -395,6 +404,7 @@ void ScriptCreateDialog::_create_new() {
 			alert->popup_centered();
 			return;
 		}
+		EditorSettings::get_singleton()->set_project_metadata("script_setup", "last_script_dir", lpath.get_base_dir());
 	}
 
 	emit_signal(SNAME("script_created"), scr);
@@ -410,6 +420,7 @@ void ScriptCreateDialog::_load_exist() {
 		return;
 	}
 
+	EditorSettings::get_singleton()->set_project_metadata("script_setup", "last_script_dir", path.get_base_dir());
 	emit_signal(SNAME("script_created"), p_script);
 	hide();
 }

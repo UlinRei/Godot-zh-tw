@@ -1613,21 +1613,40 @@ Control *EditorProperty::make_custom_tooltip(const String &p_text) const {
 void EditorProperty::menu_option(int p_option) {
 	switch (p_option) {
 		case MENU_COPY_VALUE: {
+			if (!object) {
+				return;
+			}
 			EditorInspector::set_property_clipboard(EditorInspector::PropertyClipboard::Type::PROPERTY, object->get(property));
 		} break;
 		case MENU_PASTE_VALUE: {
-			if (EditorInspector::get_property_clipboard_type() != EditorInspector::PropertyClipboard::Type::PROPERTY) {
+			if (!object || EditorInspector::get_property_clipboard_type() != EditorInspector::PropertyClipboard::Type::PROPERTY) {
+				return;
+			}
+
+			Variant clipboard_value = EditorInspector::get_property_clipboard_value();
+			if (clipboard_value.get_type() == Variant::OBJECT) {
+				// The copied object may have been freed since; never paste a dangling reference.
+				Object *clipboard_object = clipboard_value.get_validated_object();
+				if (!clipboard_object && clipboard_value.operator Object *() != nullptr) {
+					return;
+				}
+			}
+
+			// Refuse values whose type cannot be converted to the property's current type.
+			bool property_valid = false;
+			const Variant current_value = object->get(property, &property_valid);
+			if (property_valid && current_value.get_type() != Variant::NIL && clipboard_value.get_type() != Variant::NIL && !Variant::can_convert_strict(clipboard_value.get_type(), current_value.get_type())) {
 				return;
 			}
 
 			EditorPropertyResource *epr = Object::cast_to<EditorPropertyResource>(this);
-			if (epr) {
-				const Ref<Resource> res = EditorInspector::get_property_clipboard_value();
+			if (epr && epr->get_resource_picker()) {
+				const Ref<Resource> res = clipboard_value;
 				if (res.is_valid() && !epr->get_resource_picker()->is_resource_allowed(res)) {
 					return;
 				}
 			}
-			emit_changed(property, EditorInspector::get_property_clipboard_value());
+			emit_changed(property, clipboard_value);
 		} break;
 		case MENU_COPY_PROPERTY_PATH: {
 			DisplayServer::get_singleton()->clipboard_set(property_path);
@@ -2612,7 +2631,8 @@ EditorInspector *EditorInspectorSection::_get_parent_inspector() const {
 }
 
 Control *EditorInspectorSection::make_custom_tooltip(const String &p_text) const {
-	if (!checkable) {
+	const bool is_doc_tooltip = p_text.begins_with("property|") || p_text.begins_with("internal_property|") || p_text.begins_with("theme_item|");
+	if (!checkable && !is_doc_tooltip) {
 		return Container::make_custom_tooltip(p_text);
 	}
 
@@ -4427,6 +4447,7 @@ void EditorInspector::update_tree() {
 	// TODO: Can be useful to store more context for the focusable, such as the caret position in LineEdit.
 	StringName current_selected = property_selected;
 	int current_focusable = -1;
+	int current_caret_column = -1;
 
 	if (property_focusable != -1) {
 		// Check that focusable is actually focusable.
@@ -4446,6 +4467,11 @@ void EditorInspector::update_tree() {
 
 		if (restore_focus) {
 			current_focusable = property_focusable;
+			// Preserve the caret so rebuilding the tree while typing does not reset it to the start.
+			LineEdit *focused_line_edit = Object::cast_to<LineEdit>(focused);
+			if (focused_line_edit) {
+				current_caret_column = focused_line_edit->get_caret_column();
+			}
 		}
 	}
 
@@ -4874,6 +4900,20 @@ void EditorInspector::update_tree() {
 					tooltip = EditorPropertyNameProcessor::get_singleton()->process_name(component, EditorPropertyNameProcessor::get_tooltip_style(section_name_style), p.name, doc_name);
 				}
 
+				// Node's common Inspector sections should describe their purpose instead of
+				// repeating the section name in another property-name style.
+				if (component == "Process") {
+					tooltip = "property|Node|process_mode";
+				} else if (component == "Thread Group") {
+					tooltip = "property|Node|process_thread_group";
+				} else if (component == "Physics Interpolation") {
+					tooltip = "property|Node|physics_interpolation_mode";
+				} else if (component == "Auto Translate") {
+					tooltip = "property|Node|auto_translate_mode";
+				} else if (component == "Editor Description") {
+					tooltip = "property|Node|editor_description";
+				}
+
 				Color c = sscolor;
 				c.a /= level;
 				section->setup(acc_path, label, object, c, use_folding, section_depth, level);
@@ -5235,6 +5275,12 @@ void EditorInspector::update_tree() {
 
 					if (current_selected && ep->property == current_selected) {
 						ep->select(current_focusable);
+						if (current_caret_column >= 0 && get_viewport()) {
+							LineEdit *restored_line_edit = Object::cast_to<LineEdit>(get_viewport()->gui_get_focus_owner());
+							if (restored_line_edit) {
+								restored_line_edit->set_caret_column(current_caret_column);
+							}
+						}
 					}
 				}
 			}
@@ -5339,6 +5385,12 @@ void EditorInspector::update_tree() {
 
 					if (current_selected && ep->property == current_selected) {
 						ep->select(current_focusable);
+						if (current_caret_column >= 0 && get_viewport()) {
+							LineEdit *restored_line_edit = Object::cast_to<LineEdit>(get_viewport()->gui_get_focus_owner());
+							if (restored_line_edit) {
+								restored_line_edit->set_caret_column(current_caret_column);
+							}
+						}
 					}
 				}
 			}

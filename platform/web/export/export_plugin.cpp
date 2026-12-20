@@ -421,13 +421,56 @@ Ref<Texture2D> EditorExportPlatformWeb::get_logo() const {
 	return logo;
 }
 
+#ifdef MODULE_MONO_ENABLED
+// 在專案中尋找 C# 腳本（*.cs）。略過隱藏資料夾（.godot、.git）、含 .gdignore 的資料夾與 .NET 建置產生的 obj 資料夾。
+static bool _find_csharp_script(const String &p_dir, String &r_found) {
+	if (FileAccess::exists(p_dir.path_join(".gdignore"))) {
+		return false;
+	}
+	Ref<DirAccess> da = DirAccess::open(p_dir);
+	if (da.is_null()) {
+		return false;
+	}
+
+	Vector<String> subdirs;
+	da->list_dir_begin();
+	for (String f = da->get_next(); !f.is_empty(); f = da->get_next()) {
+		if (f.begins_with(".")) {
+			continue;
+		}
+		if (da->current_is_dir()) {
+			if (f != "obj") {
+				subdirs.push_back(f);
+			}
+		} else if (f.get_extension().to_lower() == "cs") {
+			r_found = p_dir.path_join(f);
+			da->list_dir_end();
+			return true;
+		}
+	}
+	da->list_dir_end();
+
+	for (const String &subdir : subdirs) {
+		if (_find_csharp_script(p_dir.path_join(subdir), r_found)) {
+			return true;
+		}
+	}
+	return false;
+}
+#endif // MODULE_MONO_ENABLED
+
 bool EditorExportPlatformWeb::has_valid_export_configuration(const Ref<EditorExportPreset> &p_preset, String &r_error, bool &r_missing_templates, bool p_debug) const {
 #ifdef MODULE_MONO_ENABLED
-	// Don't check for additional errors, as this particular error cannot be resolved.
-	r_error += TTR("Exporting to Web is currently not supported in Godot 4 when using C#/.NET. Use Godot 3 to target Web with C#/Mono instead.") + "\n";
-	r_error += TTR("If this project does not use C#, use a non-C# editor build to export the project.") + "\n";
-	return false;
-#else
+	// Mono 編輯器只在專案實際含有 C# 腳本時才拒絕匯出 Web；沒有 C# 腳本的專案照常匯出。
+	String csharp_script;
+	if (_find_csharp_script("res://", csharp_script)) {
+		// Don't check for additional errors, as this particular error cannot be resolved.
+		r_error += TTR("Exporting to Web is currently not supported in Godot 4 when using C#/.NET. Use Godot 3 to target Web with C#/Mono instead.") + "\n";
+		r_error += vformat(TTR("This project contains a C# script: %s"), csharp_script) + "\n";
+		r_error += TTR("If this project does not use C#, remove the C# scripts or use a non-C# editor build to export the project.") + "\n";
+		return false;
+	}
+#endif // MODULE_MONO_ENABLED
 
 	String err;
 	bool valid = false;
@@ -459,7 +502,6 @@ bool EditorExportPlatformWeb::has_valid_export_configuration(const Ref<EditorExp
 	}
 
 	return valid;
-#endif // !MODULE_MONO_ENABLED
 }
 
 bool EditorExportPlatformWeb::has_valid_project_configuration(const Ref<EditorExportPreset> &p_preset, String &r_error) const {

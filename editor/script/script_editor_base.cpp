@@ -600,6 +600,19 @@ void TextEditorBase::set_syntax_highlighter(Ref<EditorSyntaxHighlighter> p_highl
 	te->set_syntax_highlighter(p_highlighter);
 }
 
+void TextEditorBase::set_standard_syntax_highlighter(ScriptLanguage *p_script_language) {
+	for (const Ref<EditorSyntaxHighlighter> &highlighter : highlighters) {
+		if (highlighter->_get_name() == TTR("Standard")) {
+			Ref<EditorStandardSyntaxHighlighter> standard_highlighter = highlighter;
+			if (standard_highlighter.is_valid()) {
+				standard_highlighter->_set_script_language(p_script_language);
+			}
+			set_syntax_highlighter(highlighter);
+			return;
+		}
+	}
+}
+
 void TextEditorBase::set_edited_resource(const Ref<Resource> &p_res) {
 	ERR_FAIL_COND(edited_res.is_valid());
 	ERR_FAIL_COND(p_res.is_null());
