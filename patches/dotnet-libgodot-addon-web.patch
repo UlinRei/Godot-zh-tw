@@ -1,0 +1,95 @@
+--- a/addons/DotNetLibGodot/DotNetLibGodotExport.cs
++++ b/addons/DotNetLibGodot/DotNetLibGodotExport.cs
+@@ -1,4 +1,4 @@
+-#if TOOLS
++﻿#if TOOLS
+ #pragma warning disable IDE0079 // Remove unnecessary suppression
+ #pragma warning disable IDE0130 // Namespace does not match folder structure
+ 
+@@ -184,7 +184,9 @@
+             var dotnetPath = Path.Join(OS.GetEnvironment("DOTNET_ROOT"), OperatingSystem.IsWindows() ? "dotnet.exe" : "dotnet");
+             var startInfo = new ProcessStartInfo(dotnetPath)
+             {
+-                UseShellExecute = false
++                UseShellExecute = false,
++                RedirectStandardOutput = true,
++                RedirectStandardError = true
+             };
+ 
+             startInfo.ArgumentList.Add("publish");
+@@ -235,11 +237,14 @@
+                 startInfo.StandardErrorEncoding = System.Text.Encoding.UTF8;
+             }
+             RemovePlatformVariable(startInfo.EnvironmentVariables);
++            foreach (string k in startInfo.EnvironmentVariables.Keys.Cast<string>().ToList()) { if (k.StartsWith("MSBUILD", StringComparison.OrdinalIgnoreCase) || k.StartsWith("DOTNET_MSBUILD", StringComparison.OrdinalIgnoreCase) || k.StartsWith("DOTNET_HOST", StringComparison.OrdinalIgnoreCase) || k.StartsWith("MSBuild", StringComparison.OrdinalIgnoreCase)) { File.AppendAllText(@"C:\Users\ASUS\plugpub.log", "removed env " + k + "\n"); startInfo.EnvironmentVariables.Remove(k); } }
+ 
+             var process = new Process { StartInfo = startInfo };
+             process.OutputDataReceived += (_, e) => StdOutputReceived(e.Data);
+             process.ErrorDataReceived += (_, e) => StdErrorReceived(e.Data);
+             process.Start();
++            process.BeginOutputReadLine();
++            process.BeginErrorReadLine();
+             process.WaitForExit();
+ 
+             return;
+@@ -259,13 +264,9 @@
+                     environmentVariables.Remove(env);
+             }
+ 
+-            void StdOutputReceived(string? text)
+-            {
+-            }
++            void StdOutputReceived(string? text) { if (text != null) File.AppendAllText(@"C:\Users\ASUS\plugpub.log", text + "\n"); }
+ 
+-            void StdErrorReceived(string? text)
+-            {
+-            }
++            void StdErrorReceived(string? text) { if (text != null) File.AppendAllText(@"C:\Users\ASUS\plugpub.log", "ERR: " + text + "\n"); }
+         }
+ 
+         void CopyNormalBuild()
+@@ -422,3 +423,6 @@
+ #pragma warning restore IDE0130 // Namespace does not match folder structure
+ #pragma warning restore IDE0079 // Remove unnecessary suppression
+ #endif
++
++
++
+--- a/addons/DotNetLibGodot/bootstrap/LibGodotSubstitute.cs
++++ b/addons/DotNetLibGodot/bootstrap/LibGodotSubstitute.cs
+@@ -170,6 +170,7 @@
+             var coreApiAssembly = typeof(Godot.GodotObject).Assembly;
+             NativeLibrary.SetDllImportResolver(coreApiAssembly, dllImportResolver);
+             NativeFuncs.Initialize(unmanagedCallbacks, unmanagedCallbacksSize);
++            Marshaling.Initialize();
+ 
+             Godot.Bridge.ManagedCallbacks.Create(outManagedCallbacks);
+ #if GODOT_WEB
+--- a/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
++++ b/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
+@@ -1,4 +1,4 @@
+-<Project>
++﻿<Project>
+   <PropertyGroup>
+     <WasmNativeDebugSymbols Condition="'$(LibGodotSetDebugSymbols)' == 'true' And '$(Configuration)' != 'ExportRelease'">true</WasmNativeDebugSymbols>
+     <WasmNativeDebugSymbols Condition="'$(LibGodotSetDebugSymbols)' == 'true' And '$(Configuration)' == 'ExportRelease'">false</WasmNativeDebugSymbols>
+@@ -61,6 +61,9 @@
+   </PropertyGroup>
+   
+   <Import Project="$(LibGodotDefaultPlatformDir)LibGodotPlatform.targets" />
++  <ItemGroup Condition="'$(LibGodotLibraryType)' == 'static'">
++    <NativeFileReference Include="$(LibGodotDirPath)libgodot.a" />
++  </ItemGroup>
+ 
+   <ItemGroup>
+     <None Include="$(LibGodotDirPath)godot.web.zip">
+@@ -76,4 +79,7 @@
+       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+     </None>
+   </ItemGroup>
+-</Project>
+\ No newline at end of file
++</Project>
++
++
++

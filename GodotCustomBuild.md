@@ -2,7 +2,7 @@
 
 ## 定位
 
-這是以 Godot `4.7.2-stable` 為基礎的個人化 Mono Editor。遊戲專案不應依賴這些自訂功能，仍須能以官方相容版本開啟與執行。
+這是以 Godot `4.8-stable` 為基礎的個人化 Mono Editor。遊戲專案不應依賴這些自訂功能，仍須能以官方相容版本開啟與執行。
 
 ## 自訂功能
 
@@ -44,15 +44,22 @@ EditorPlugin 使用獨立的 `editor_plugins` 翻譯網域。引擎會將專案�
 - 附加／建立腳本對話框會記住上次使用的資料夾（專案中繼資料 `script_setup/last_script_dir`）。
 - GDScript 解析錯誤訊息依編輯器語言翻譯並附修正提示（`modules/gdscript/editor/gdscript_error_translator.*`，翻譯在 `GDScript Error` 語境）。
 
+### 獨立更新器（modules/zh_tw_updater）
+
+- 只查詢 `UlinRei/Godot-zh-tw` 的 Releases，下載後以 SHA-256 驗證，編輯器關閉後替換引擎檔案。
+- `project_manager` 只以 `ClassDB::class_exists` 偵測模組，無編譯期相依。
+- 發布時需更新 `zh_tw_updater_config.h` 的 `ZH_TW_UPDATER_CURRENT_TAG`。
+- 4.8 上的更新流程與介面尚未實機驗證。
+
 ## 來源與定位
 
 - 自訂倉庫：`https://github.com/UlinRei/Godot-zh-tw.git`
 - 上游倉庫：`https://github.com/godotengine/godot.git`
-- 上游標籤：`4.7.2-stable`
-- 上游提交：`ed1daf0bf001b61586d9930840f2f1394092c079`
+- 上游標籤：`4.8-stable`
+- 上游提交：`6b1d9928daae3867beddb1110a99468b4b09cf34`
 - 穩定自訂分支：`main`
 - 功能開發分支：依內容建立 `agent/<description>` 分支
-- 自訂功能起始提交：`d774cfcfea`
+- 自訂功能起始提交：`cd43399771`（4.8 重新套用）
 - 原始碼實體路徑（依裝置分別記錄）：
   - 裝置 A（Ulin）：`O:\Github Repositories\GodotSource`
   - 裝置 B（ASUS）：`G:\Github Repository\Godot-zh-tw`
@@ -89,6 +96,10 @@ Python、SCons、Visual Studio C++、.NET SDK 及 Godot Windows 建置依賴必�
 - `Godot_mono_win64.exe`
 - `Godot_mono_win64_console.exe`
 - `Fonts/`（由 `thirdparty/font_library/` 複製；字體庫變動時才需要重新同步）
+
+## 實驗：C# Web 匯出
+
+基於上游 draft PR #123930 的 LibGodot 流程，尚未併入 `main`；分支、工具鏈、外掛修補與注意事項見 `CSharpWebExport.md`，差異備份在 `patches/`。
 
 ## 驗證清單
 
