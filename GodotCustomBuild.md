@@ -85,6 +85,13 @@ $pythonExe = 'C:\Users\Ulin\AppData\Local\Programs\Python\Python313\python.exe'
 & $pythonExe '.\modules\mono\build_scripts\build_assemblies.py' --godot-output-dir '.\bin'
 ```
 
+裝置 B 的依賴放在 `bin\build_deps`，SCons 預設不會找到，需另加下列參數：
+
+```powershell
+$deps = "$PWD\bin\build_deps"
+& $pythonExe -m SCons platform=windows target=editor arch=x86_64 module_mono_enabled=yes dev_build=no -j12 "accesskit_sdk_path=$deps\accesskit" "mesa_libs=$deps\mesa" "agility_sdk_path=$deps\agility_sdk" "pix_path=$deps\pix"
+```
+
 Python、SCons、Visual Studio C++、.NET SDK 及 Godot Windows 建置依賴必須先存在。D3D12、ANGLE 與 AccessKit 依賴使用 `misc/scripts/` 的官方安裝腳本取得。
 
 修改 `modules/mono/editor/GodotTools/` 後，必須重新產生 Mono glue 並執行 `build_assemblies.py`。部署時需同步 editor、console 與完整 `bin/GodotSharp`，不可只替換單一執行檔。

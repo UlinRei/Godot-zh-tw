@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ZhTwUpdateButton" inherits="LinkButton" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		自訂版的更新提示按鈕。
+	</brief_description>
+	<description>
+		顯示於專案管理員頁尾，僅供編輯器內部使用。
+	</description>
+	<tutorials>
+	</tutorials>
+</class>

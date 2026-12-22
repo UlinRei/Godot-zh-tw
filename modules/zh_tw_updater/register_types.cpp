@@ -40,7 +40,8 @@ void initialize_zh_tw_updater_module(ModuleInitializationLevel p_level) {
 	}
 
 	// 引擎端以 ClassDB::class_exists("ZhTwUpdateButton") 偵測；移除本模組資料夾後，引擎不會有任何殘留相依。
-	GDREGISTER_INTERNAL_CLASS(ZhTwUpdateButton);
+	// 必須公開註冊：ClassDB::instantiate 會拒絕內部類別。
+	GDREGISTER_CLASS(ZhTwUpdateButton);
 }
 
 void uninitialize_zh_tw_updater_module(ModuleInitializationLevel p_level) {
