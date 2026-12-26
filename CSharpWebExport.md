@@ -51,9 +51,13 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir ./bin -
 3. 在 `export/` 用 `python -m http.server <port> --bind 127.0.0.1` 供應，以瀏覽器開啟。
 4. 已驗證：3D 場景、`GodotThread`、時區資料庫、加密、陣列操作皆正常；`index.wasm` 約 65 MB。
 
+### Release 匯出
+
+`--export-release Web <輸出>/index.html` 已通過並在瀏覽器執行示範專案（2026-12-27，沿用同一份 `template_release` 函式庫）。`index.wasm` 約 35 MB（debug 約 65 MB），整個輸出約 47 MB；首次匯出超過 10 分鐘。主控台只有自動化瀏覽器無法鎖定游標的錯誤。
+
 ## 注意事項
 
 - 變更引擎或 GodotSharp 後，`.godot/mono/temp/obj/nothreads/ExportDebug` 下的 `linked`、`webcil`、`tmp-webcil`、`wasm` 會留存舊的 `GodotSharp.dll` 與 `dotnet.native`，必須刪除再匯出，否則改動不會生效。
 - 外掛的 `dotnet publish` 路徑參數請用正斜線，結尾反斜線會破壞引號。
-- 只驗證單執行緒、`ExportDebug`、`lto=none`；多執行緒與 Release 未測。
+- 只驗證單執行緒、`lto=none`；多執行緒未測。
 - 此成果不部署到編輯器測試目錄；編輯器本身沒有變動。
