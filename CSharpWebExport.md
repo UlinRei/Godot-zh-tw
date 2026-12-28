@@ -8,10 +8,11 @@
 
 ## 引擎端
 
-- 分支：`upgrade/4.8-csharp-web`（本機，worktree 為 `Godot-web-48`），單一提交 `19e6d4dae2`，基於 `upgrade/4.8` 的 `cd43399771`。
-- 差異備份：`patches/engine-csharp-web-4.8.patch`（`git diff cd43399771 19e6d4dae2`）。
+- 分支：`upgrade/4.8-csharp-web`（本機，worktree 為 `Godot-web-48`），目前提交 `6d42eb04f7`，基於 `upgrade/4.8` 的 `cd43399771`。
+- 差異備份：`patches/engine-csharp-web-4.8.patch`（`git diff cd43399771 6d42eb04f7`）。
 - 內容：套用上游 PR #123842、#123251、#123311、#121502、#123911、#123930，手動解決與 4.8 的衝突（`platform/web/SCsub`、`detect.py`、`web_libgodot.cpp`、`export_plugin.cpp`、`gd_mono.cpp`、`csharp_script.cpp`）。#123922 未套用。
 - 額外修正：`godotsharp_initialize_marshaling_information` 的輸出參數由 `size_t*` 改為 `uint64_t*`（wasm32 上 `size_t` 為 32 位元，C# 端以 `ulong` 讀取）。
+- 沒有 RenderingDevice 時仍註冊 `RenderingServer.get_rendering_device` 與 `create_local_rendering_device` 並回傳 null；否則 C# 的 `RenderingServer` 整個類別初始化失敗。
 - 4.7.2 曾遇到的 `function signature mismatch`（`Error` 為 `long`，原生回傳 `int32_t`）在 4.8-stable 已由上游修正。
 
 ## 工具鏈（裝置 B）
@@ -62,6 +63,10 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir ./bin -
 | `-EditorPath`、`-AddonPath`、`-NugetPath`、`-DotnetRoot`、`-EmsdkPath`、`-WorkRoot` | 工具鏈與暫存路徑 | 本文件記載的裝置 B 配置 |
 
 腳本把專案複製到 `%TEMP%\godot-csharp-web`，外掛、`.csproj`（改為 `net11.0`）、`nuget.config`、`global.json` 與匯出預設只寫入複本。原專案只會多出輸出資料夾；輸出在專案內時會附上 `.gdignore`。指向專案資料夾外的 `ProjectReference` 不支援。
+
+複本另外會做兩項調整：啟用 `JsonSerializerIsReflectionEnabledByDefault`（專案自行指定時以專案為準），並移除所有 `.gdextension`（Web 版未啟用 GDExtension）。
+
+Web 版不存在的類別（`RenderingDevice`、`RD*`、`*RD`、`TextureStreaming`、OpenXR）在 C# 端一碰到就會丟例外；其他引擎類別的靜態初始化已逐一掃描通過（2026-12-28）。
 
 已用未安裝匯出外掛的示範專案副本驗證 Debug 匯出並在瀏覽器執行（2026-12-28）；`-Release` 與 `-Serve` 參數尚未經腳本實測。
 

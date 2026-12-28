@@ -1265,3 +1265,64 @@ index 4211fe18f2..e6c0aa7b27 100644
  def combine_libs_apple_embedded(target, source, env):
      lib_path = target[0].srcnode().abspath
      if "osxcross" in env:
+diff --git a/servers/rendering/rendering_server.cpp b/servers/rendering/rendering_server.cpp
+index 9883103dfd..902aa55522 100644
+--- a/servers/rendering/rendering_server.cpp
++++ b/servers/rendering/rendering_server.cpp
+@@ -1882,20 +1882,28 @@ int RenderingServer::global_shader_uniform_type_get_shader_datatype(RSE::GlobalS
+ 	}
+ }
+ 
+-#ifdef RD_ENABLED
++// 沒有 RenderingDevice 的平台（例如 Web）也要註冊這兩個方法並回傳 null，
++// 否則以桌面版產生的 C# 綁定會讓 RenderingServer 整個類別初始化失敗。
+ RenderingDevice *RenderingServer::get_rendering_device() const {
++#ifdef RD_ENABLED
+ 	// Return the rendering device we're using globally.
+ 	return RenderingDevice::get_singleton();
++#else
++	return nullptr;
++#endif // RD_ENABLED
+ }
+ 
+ RenderingDevice *RenderingServer::create_local_rendering_device() const {
++#ifdef RD_ENABLED
+ 	RenderingDevice *device = RenderingDevice::get_singleton();
+ 	if (!device) {
+ 		return nullptr;
+ 	}
+ 	return device->create_local_device();
+-}
++#else
++	return nullptr;
+ #endif // RD_ENABLED
++}
+ 
+ static Vector<Ref<Image>> _get_imgvec(const TypedArray<Image> &p_layers) {
+ 	Vector<Ref<Image>> images;
+@@ -3585,10 +3593,8 @@ void RenderingServer::_bind_methods() {
+ 
+ 	ClassDB::bind_method(D_METHOD("force_sync"), &RenderingServer::sync);
+ 	ClassDB::bind_method(D_METHOD("force_draw", "swap_buffers", "frame_step"), &RenderingServer::draw, DEFVAL(true), DEFVAL(0.0));
+-#ifdef RD_ENABLED
+ 	ClassDB::bind_method(D_METHOD("get_rendering_device"), &RenderingServer::get_rendering_device);
+ 	ClassDB::bind_method(D_METHOD("create_local_rendering_device"), &RenderingServer::create_local_rendering_device);
+-#endif // RD_ENABLED
+ 
+ 	ClassDB::bind_method(D_METHOD("is_on_render_thread"), &RenderingServer::is_on_render_thread);
+ 	ClassDB::bind_method(D_METHOD("call_on_render_thread", "callable"), &RenderingServer::call_on_render_thread);
+diff --git a/servers/rendering/rendering_server.h b/servers/rendering/rendering_server.h
+index d2491d2cea..a536f4c40f 100644
+--- a/servers/rendering/rendering_server.h
++++ b/servers/rendering/rendering_server.h
+@@ -1042,10 +1042,8 @@ public:
+ 
+ 	virtual Size2i get_maximum_viewport_size() const = 0;
+ 
+-#ifdef RD_ENABLED
+ 	RenderingDevice *get_rendering_device() const;
+ 	RenderingDevice *create_local_rendering_device() const;
+-#endif // RD_ENABLED
+ 
+ 	bool is_render_loop_enabled() const;
+ 	void set_render_loop_enabled(bool p_enabled);

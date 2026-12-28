@@ -137,6 +137,15 @@ Invoke-Mirror $AddonPath $workAddon @((Join-Path $AddonPath "template"), (Join-P
 New-Item -ItemType Directory -Force (Join-Path $workAddon "template") | Out-Null
 Copy-Item (Join-Path $AddonPath "platform\web\template_release_nothreads\godot.web.zip") (Join-Path $workAddon "template\godot.web.zip") -Force
 
+# Web 匯出未啟用 GDExtension 支援，從複本移除，避免啟動時出現載入錯誤
+$extensions = @(Get-ChildItem -LiteralPath $workProject -Recurse -File -Filter *.gdextension)
+foreach ($extension in $extensions) {
+    Write-Warning "Web 版不載入 GDExtension，已從複本排除：$($extension.FullName.Substring($workProject.Length + 1))"
+    Remove-Item -LiteralPath $extension.FullName -Force
+}
+$extensionList = Join-Path $workProject ".godot\extension_list.cfg"
+if (Test-Path -LiteralPath $extensionList) { Remove-Item -LiteralPath $extensionList -Force }
+
 # ---- 調整複本的 .csproj ----
 $csprojPath = Join-Path $workProject "$assemblyName.csproj"
 [xml]$csproj = [IO.File]::ReadAllText($csprojPath)
@@ -163,6 +172,11 @@ foreach ($pair in $values.GetEnumerator()) {
     $element.InnerText = $pair.Value
     [void]$properties.AppendChild($element)
 }
+# Web 發佈會修剪組件，.NET 因此預設停用 System.Text.Json 反射序列化；專案未自行指定時啟用
+$element = $csproj.CreateElement("JsonSerializerIsReflectionEnabledByDefault", $ns)
+$element.SetAttribute("Condition", "'`$(JsonSerializerIsReflectionEnabledByDefault)' == ''")
+$element.InnerText = "true"
+[void]$properties.AppendChild($element)
 [void]$root.AppendChild($properties)
 
 if ($root.OuterXml -notmatch 'LibGodot\.props') {
