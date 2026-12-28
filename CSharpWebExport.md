@@ -44,6 +44,27 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir ./bin -
 
 專案 csproj 使用 `Godot.NET.Sdk/4.8.0` 與本機 nuget 來源，`WasmEnableThreads=false`。
 
+## 一鍵匯出腳本
+
+`tools/export_csharp_web.ps1` 可從任何 C# 專案資料夾呼叫：
+
+```powershell
+& "G:\Github Repository\Godot-zh-tw\tools\export_csharp_web.ps1" -ProjectPath . -Serve
+```
+
+| 參數 | 說明 | 預設值 |
+| --- | --- | --- |
+| `-ProjectPath` | 含 `project.godot` 的資料夾 | 目前資料夾 |
+| `-OutputPath` | 輸出資料夾 | `<專案>\build\web` |
+| `-Release` | 匯出 Release | 關閉（Debug） |
+| `-Serve`、`-Port` | 匯出後啟動本機 HTTP 伺服器 | 連接埠 `8060` |
+| `-Clean` | 刪除暫存複本與套件快取；引擎或 GodotSharp 更新後使用 | 關閉 |
+| `-EditorPath`、`-AddonPath`、`-NugetPath`、`-DotnetRoot`、`-EmsdkPath`、`-WorkRoot` | 工具鏈與暫存路徑 | 本文件記載的裝置 B 配置 |
+
+腳本把專案複製到 `%TEMP%\godot-csharp-web`，外掛、`.csproj`（改為 `net11.0`）、`nuget.config`、`global.json` 與匯出預設只寫入複本。原專案只會多出輸出資料夾；輸出在專案內時會附上 `.gdignore`。指向專案資料夾外的 `ProjectReference` 不支援。
+
+已用未安裝匯出外掛的示範專案副本驗證 Debug 匯出並在瀏覽器執行（2026-12-28）；`-Release` 與 `-Serve` 參數尚未經腳本實測。
+
 ## 匯出與驗證
 
 1. `dotnet build -c Debug`。
