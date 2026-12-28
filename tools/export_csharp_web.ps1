@@ -17,6 +17,8 @@ param(
     # 匯出後啟動本機 HTTP 伺服器（Ctrl+C 結束）
     [switch]$Serve,
     [int]$Port = 8060,
+    # 沿用哪個匯出預設的篩選設定；未指定時優先用 Web 預設，其次第一個預設
+    [string]$Preset,
     # 先刪除此專案的暫存複本與套件快取（引擎或 GodotSharp 更新後使用）
     [switch]$Clean,
 
@@ -115,8 +117,21 @@ $workDir = Join-Path $WorkRoot "$assemblyName-$hash"
 $workProject = Join-Path $workDir "project"
 $packages = Join-Path $workDir "packages"
 
+# 引擎函式庫或 GodotSharp 套件有變動時，舊的建置快取會讓更新失效，需整個重建
+$toolchain = @(
+    Get-ChildItem (Join-Path $AddonPath "platform\web\*\libgodot.a"), (Join-Path $NugetPath "*.nupkg") |
+        Sort-Object FullName | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }
+) -join "`n"
+$stamp = Join-Path $workDir "toolchain.txt"
+if ((Test-Path -LiteralPath $workDir) -and -not $Clean) {
+    if (-not (Test-Path -LiteralPath $stamp) -or [IO.File]::ReadAllText($stamp) -ne $toolchain) {
+        Write-Host "==> 工具鏈已變動，清除舊的暫存複本" -ForegroundColor Yellow
+        $Clean = $true
+    }
+}
 if ($Clean -and (Test-Path -LiteralPath $workDir)) { Remove-Item -LiteralPath $workDir -Recurse -Force }
 New-Item -ItemType Directory -Force $workProject, $OutputPath | Out-Null
+[IO.File]::WriteAllText($stamp, $toolchain, $utf8)
 
 # 輸出資料夾在專案內時，避免原專案的編輯器匯入輸出檔
 if ($OutputPath.StartsWith("$ProjectPath\", [StringComparison]::OrdinalIgnoreCase)) {
@@ -239,28 +254,46 @@ if (-not $enabled) {
 }
 [IO.File]::WriteAllLines((Join-Path $workProject "project.godot"), $lines, $utf8)
 
-# 沿用原專案 Web 匯出預設的檔案篩選條件
-$includeFilter = ""
-$excludeFilter = ""
+# 沿用原專案匯出預設的檔案篩選條件
+$settings = [ordered]@{
+    export_filter   = '"all_resources"'
+    include_filter  = '""'
+    exclude_filter  = '""'
+    custom_features = '""'
+}
 $presetPath = Join-Path $ProjectPath "export_presets.cfg"
+$blocks = @()
 if (Test-Path -LiteralPath $presetPath) {
-    foreach ($block in [regex]::Split([IO.File]::ReadAllText($presetPath), '(?m)^(?=\[preset\.\d+\]\s*$)')) {
-        if ($block -match '(?m)^platform="Web"') {
-            $includeFilter = [regex]::Match($block, '(?m)^include_filter="([^"]*)"').Groups[1].Value
-            $excludeFilter = [regex]::Match($block, '(?m)^exclude_filter="([^"]*)"').Groups[1].Value
-            break
-        }
+    $blocks = @([regex]::Split([IO.File]::ReadAllText($presetPath), '(?m)^(?=\[preset\.\d+\]\s*$)') |
+        Where-Object { $_ -match '^\[preset\.\d+\]' } |
+        ForEach-Object { [regex]::Split($_, '(?m)^\[preset\.\d+\.options\]')[0] })
+}
+if ($Preset) {
+    $source = $blocks | Where-Object { $_ -match "(?m)^name=`"$([regex]::Escape($Preset))`"\s*$" } | Select-Object -First 1
+    if (-not $source) { throw "export_presets.cfg 內找不到匯出預設：$Preset" }
+} else {
+    $source = $blocks | Where-Object { $_ -match '(?m)^platform="Web"' } | Select-Object -First 1
+    if (-not $source -and $blocks.Count) { $source = $blocks[0] }
+}
+if ($source) {
+    Write-Host "==> 沿用匯出預設「$([regex]::Match($source, '(?m)^name="([^"]*)"').Groups[1].Value)」的篩選設定" -ForegroundColor Cyan
+    foreach ($key in @($settings.Keys) + "export_files") {
+        $match = [regex]::Match($source, "(?m)^$key=(.*?)\r?$")
+        if ($match.Success) { $settings[$key] = $match.Groups[1].Value }
+    }
+    if ($settings.export_filter -eq '"customized"') {
+        Write-Warning "不支援 customized 匯出模式，改為匯出全部資源。"
+        $settings.export_filter = '"all_resources"'
     }
 }
+$filterLines = ($settings.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value)" }) -join "`n"
 $preset = @"
 [preset.0]
 
 name="Web"
 platform="Web"
 runnable=true
-export_filter="all_resources"
-include_filter="$includeFilter"
-exclude_filter="$excludeFilter"
+$filterLines
 export_path=""
 script_export_mode=2
 

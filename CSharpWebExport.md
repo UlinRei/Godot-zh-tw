@@ -59,7 +59,8 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir ./bin -
 | `-OutputPath` | 輸出資料夾 | `<專案>\build\web` |
 | `-Release` | 匯出 Release | 關閉（Debug） |
 | `-Serve`、`-Port` | 匯出後啟動本機 HTTP 伺服器 | 連接埠 `8060` |
-| `-Clean` | 刪除暫存複本與套件快取；引擎或 GodotSharp 更新後使用 | 關閉 |
+| `-Preset` | 沿用哪個匯出預設的篩選、資源清單與自訂 feature | Web 預設，其次第一個預設 |
+| `-Clean` | 刪除暫存複本與套件快取；函式庫或 nupkg 變動時會自動執行 | 關閉 |
 | `-EditorPath`、`-AddonPath`、`-NugetPath`、`-DotnetRoot`、`-EmsdkPath`、`-WorkRoot` | 工具鏈與暫存路徑 | 本文件記載的裝置 B 配置 |
 
 腳本把專案複製到 `%TEMP%\godot-csharp-web`，外掛、`.csproj`（改為 `net11.0`）、`nuget.config`、`global.json` 與匯出預設只寫入複本。原專案只會多出輸出資料夾；輸出在專案內時會附上 `.gdignore`。指向專案資料夾外的 `ProjectReference` 不支援。
