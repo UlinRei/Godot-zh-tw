@@ -14,6 +14,8 @@ param(
     [string]$OutputPath,
     # 匯出 Release（預設 Debug）
     [switch]$Release,
+    # 匯出多執行緒版（實驗）；暫存複本與預設輸出資料夾（<專案>\build\web_mt）與單執行緒版分開
+    [switch]$Threads,
     # 匯出後啟動本機 HTTP 伺服器（Ctrl+C 結束）
     [switch]$Serve,
     [int]$Port = 8060,
@@ -82,7 +84,7 @@ function Set-GodotSetting([Collections.Generic.List[string]]$lines, [string]$sec
 
 # ---- 檢查輸入 ----
 $ProjectPath = Resolve-FullPath $ProjectPath
-if (-not $OutputPath) { $OutputPath = Join-Path $ProjectPath "build\web" }
+if (-not $OutputPath) { $OutputPath = Join-Path $ProjectPath $(if ($Threads) { "build\web_mt" } else { "build\web" }) }
 $OutputPath = Resolve-FullPath $OutputPath
 
 $projectFile = Join-Path $ProjectPath "project.godot"
@@ -113,14 +115,23 @@ if (-not ($csprojFiles.BaseName -contains $assemblyName)) { throw "找不到 $as
 # ---- 建立暫存複本 ----
 $md5 = [Security.Cryptography.MD5]::Create()
 $hash = -join ($md5.ComputeHash($utf8.GetBytes($ProjectPath.ToLowerInvariant()))[0..3] | ForEach-Object { $_.ToString("x2") })
-$workDir = Join-Path $WorkRoot "$assemblyName-$hash"
+$variant = if ($Threads) { "" } else { "_nothreads" }
+$mode = if ($Release) { "release" } else { "debug" }
+foreach ($kind in "debug", "release") {
+    $library = Join-Path $AddonPath "platform\web\template_$kind$variant\libgodot.a"
+    if ($kind -eq $mode -and -not (Test-Path -LiteralPath $library)) { throw "找不到 Godot 靜態函式庫：$library" }
+}
+$workDir = Join-Path $WorkRoot "$assemblyName-$hash$(if ($Threads) { '-mt' })"
 $workProject = Join-Path $workDir "project"
 $packages = Join-Path $workDir "packages"
 
 # 引擎函式庫或 GodotSharp 套件有變動時，舊的建置快取會讓更新失效，需整個重建
 $toolchain = @(
-    Get-ChildItem (Join-Path $AddonPath "platform\web\*\libgodot.a"), (Join-Path $NugetPath "*.nupkg") |
-        Sort-Object FullName | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }
+    @(
+        Get-ChildItem (Join-Path $AddonPath "platform\web\template_debug$variant\libgodot.a"), (Join-Path $AddonPath "platform\web\template_release$variant\libgodot.a"), (Join-Path $NugetPath "*.nupkg")
+        # 啟動腳本與 JS 函式庫變動時，增量建置不會重新連結
+        Get-ChildItem (Join-Path $AddonPath "platform\web\default"), (Join-Path $AddonPath "bootstrap") -Recurse -File
+    ) | Sort-Object FullName | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }
 ) -join "`n"
 $stamp = Join-Path $workDir "toolchain.txt"
 if ((Test-Path -LiteralPath $workDir) -and -not $Clean) {
@@ -150,7 +161,7 @@ Invoke-Mirror $ProjectPath $workProject $excluded
 $workAddon = Join-Path $workProject "addons\DotNetLibGodot"
 Invoke-Mirror $AddonPath $workAddon @((Join-Path $AddonPath "template"), (Join-Path $workAddon "template"))
 New-Item -ItemType Directory -Force (Join-Path $workAddon "template") | Out-Null
-Copy-Item (Join-Path $AddonPath "platform\web\template_release_nothreads\godot.web.zip") (Join-Path $workAddon "template\godot.web.zip") -Force
+Copy-Item (Join-Path $AddonPath "platform\web\template_release$variant\godot.web.zip") (Join-Path $workAddon "template\godot.web.zip") -Force
 
 # Web 匯出未啟用 GDExtension 支援，從複本移除，避免啟動時出現載入錯誤
 $extensions = @(Get-ChildItem -LiteralPath $workProject -Recurse -File -Filter *.gdextension)
@@ -180,7 +191,7 @@ $values = [ordered]@{
     LangVersion         = "latest"
     AllowUnsafeBlocks   = "true"
     EnableDynamicLoading = "true"
-    WasmEnableThreads   = "false"
+    WasmEnableThreads   = "$($Threads.IsPresent)".ToLowerInvariant()
 }
 foreach ($pair in $values.GetEnumerator()) {
     $element = $csproj.CreateElement($pair.Key, $ns)
@@ -302,7 +313,7 @@ script_export_mode=2
 custom_template/debug="addons/DotNetLibGodot/template/godot.web.zip"
 custom_template/release="addons/DotNetLibGodot/template/godot.web.zip"
 variant/extensions_support=false
-variant/thread_support=false
+variant/thread_support=$("$($Threads.IsPresent)".ToLowerInvariant())
 vram_texture_compression/for_desktop=true
 vram_texture_compression/for_mobile=false
 html/export_icon=true
@@ -335,12 +346,12 @@ try {
     # 4.8 的 --import 可能在收尾時當掉（匯入已完成），成敗由後面的匯出判定
     Invoke-Logged "匯入資源" (Join-Path $workDir "import.log") $EditorPath @("--headless", "--path", $workProject, "--import") -WarnOnly
 
-    $mode = if ($Release) { "--export-release" } else { "--export-debug" }
+    $exportMode = if ($Release) { "--export-release" } else { "--export-debug" }
     $html = Join-Path $OutputPath "index.html"
     $exportLog = Join-Path $workDir "export.log"
     $started = Get-Date
     Write-Host "`n首次匯出可能超過 10 分鐘。" -ForegroundColor Yellow
-    Invoke-Logged "匯出 Web" $exportLog $EditorPath @("--headless", "--path", $workProject, $mode, "Web", $html)
+    Invoke-Logged "匯出 Web" $exportLog $EditorPath @("--headless", "--path", $workProject, $exportMode, "Web", $html)
 
     # Godot 即使發佈失敗也可能回傳 0，需另外檢查
     $wasm = Join-Path $OutputPath "index.wasm"
@@ -356,9 +367,10 @@ try {
 
 Write-Host ("`n匯出完成（{0:mm\:ss}）：{1}" -f $watch.Elapsed, $OutputPath) -ForegroundColor Green
 
+$server = Join-Path $PSScriptRoot "serve_web.py"
 if ($Serve) {
-    Write-Host "http://127.0.0.1:$Port/  （Ctrl+C 結束）" -ForegroundColor Green
-    & python -m http.server $Port --bind 127.0.0.1 --directory $OutputPath
+    Write-Host "Ctrl+C 結束伺服器" -ForegroundColor Green
+    & python $server $OutputPath --port $Port
 } else {
-    Write-Host "試玩：python -m http.server $Port --bind 127.0.0.1 --directory `"$OutputPath`""
+    Write-Host "試玩：python `"$server`" `"$OutputPath`" --port $Port"
 }

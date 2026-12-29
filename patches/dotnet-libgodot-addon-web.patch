@@ -1,5 +1,5 @@
 diff --git a/addons/DotNetLibGodot/DotNetLibGodotExport.cs b/addons/DotNetLibGodot/DotNetLibGodotExport.cs
-index 7efa231..60d1ae0 100644
+index 7efa231..e744fd1 100644
 --- a/addons/DotNetLibGodot/DotNetLibGodotExport.cs
 +++ b/addons/DotNetLibGodot/DotNetLibGodotExport.cs
 @@ -1,4 +1,4 @@
@@ -61,6 +61,33 @@ index 7efa231..60d1ae0 100644
 +
 +
 +
+diff --git a/addons/DotNetLibGodot/bootstrap/LibGodotMain.cs b/addons/DotNetLibGodot/bootstrap/LibGodotMain.cs
+index 7c6f3f6..c2863e4 100644
+--- a/addons/DotNetLibGodot/bootstrap/LibGodotMain.cs
++++ b/addons/DotNetLibGodot/bootstrap/LibGodotMain.cs
+@@ -138,8 +138,21 @@ public static partial class Entry
+ 			SetupExit();
+ 	}
+ 
++#if LIBGODOT_WEB_THREADS
++	// 同步的 JSExport 會讓瀏覽器主執行緒空轉等待，期間無法啟動新的 Worker，
++	// 引擎啟動時建立執行緒就會死結。改用非同步匯出，先讓主執行緒返回。
+ 	[JSExport]
+-	static unsafe int WebMain(string[] args)
++	static async System.Threading.Tasks.Task<int> WebMain(string[] args)
++	{
++		await System.Threading.Tasks.Task.Yield();
++		return StartEngine(args);
++	}
++#else
++	[JSExport]
++	static int WebMain(string[] args) => StartEngine(args);
++#endif
++
++	private static unsafe int StartEngine(string[] args)
+ 	{
+ 		instance = DefaultStart(args);
+ 		if (instance is null)
 diff --git a/addons/DotNetLibGodot/bootstrap/LibGodotSubstitute.cs b/addons/DotNetLibGodot/bootstrap/LibGodotSubstitute.cs
 index 72db2d9..d444bdb 100644
 --- a/addons/DotNetLibGodot/bootstrap/LibGodotSubstitute.cs
@@ -74,7 +101,7 @@ index 72db2d9..d444bdb 100644
              Godot.Bridge.ManagedCallbacks.Create(outManagedCallbacks);
  #if GODOT_WEB
 diff --git a/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets b/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
-index 80860af..4206bcd 100644
+index 80860af..66361f4 100644
 --- a/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
 +++ b/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
 @@ -1,4 +1,4 @@
@@ -83,7 +110,16 @@ index 80860af..4206bcd 100644
    <PropertyGroup>
      <WasmNativeDebugSymbols Condition="'$(LibGodotSetDebugSymbols)' == 'true' And '$(Configuration)' != 'ExportRelease'">true</WasmNativeDebugSymbols>
      <WasmNativeDebugSymbols Condition="'$(LibGodotSetDebugSymbols)' == 'true' And '$(Configuration)' == 'ExportRelease'">false</WasmNativeDebugSymbols>
-@@ -61,6 +61,9 @@
+@@ -8,6 +8,8 @@
+     <PublishDir Condition="'$(LibGodotSetPublishDir)' == 'true' And '$(WasmEnableThreads)' != 'true'">$(PublishDir)_nothreads</PublishDir>
+     <PublishDir Condition="'$(LibGodotSetPublishDir)' == 'true'">$([MSBuild]::NormalizePath($(PublishDir), 'dotnet'))</PublishDir>
+ 
++    <DefineConstants Condition="'$(WasmEnableThreads)' == 'true'">$(DefineConstants);LIBGODOT_WEB_THREADS</DefineConstants>
++
+     <LibGodotWebTemplateName>$(LibGodotTemplateName)</LibGodotWebTemplateName>
+     <LibGodotWebTemplateName Condition="$(WasmEnableThreads) != 'true'">$(LibGodotWebTemplateName)_nothreads</LibGodotWebTemplateName>
+ 
+@@ -61,6 +63,9 @@
    </PropertyGroup>
    
    <Import Project="$(LibGodotDefaultPlatformDir)LibGodotPlatform.targets" />
@@ -93,10 +129,83 @@ index 80860af..4206bcd 100644
  
    <ItemGroup>
      <None Include="$(LibGodotDirPath)godot.web.zip">
-@@ -77,3 +80,6 @@
+@@ -76,4 +81,7 @@
+       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
      </None>
    </ItemGroup>
- </Project>
+-</Project>
+\ No newline at end of file
++</Project>
 +
 +
 +
+diff --git a/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js b/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js
+index 1e41628..f28bd9c 100644
+--- a/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js
++++ b/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js
+@@ -21,7 +21,8 @@ const Godot = async (moduleConfig) => {
+             threadPoolUnusedSize: 2,
+             // Enables sync calls from and to [JSImport]/[JSExport]
+             // when multithreading is enabled.
+-            jsThreadBlockingMode: 'ThrowWhenBlockingWait',
++            // Godot 整個跑在 .NET 的 deputy thread；建立執行緒與計時器都會短暫阻塞等待，必須允許。
++            jsThreadBlockingMode: 'DangerousAllowBlockingWait',
+         })
+         .withResourceLoader((_type, name, _defaultUri, _integrity, _behavior) => {
+             if (name === "dotnet.native.wasm" || (name.startsWith("dotnet.native") && name.endsWith(".wasm"))) {
+@@ -45,6 +46,8 @@ const Godot = async (moduleConfig) => {
+ 
+     const dotnetConfig = getConfig();
+ 
++    patchThreadPool(Module, getConfig());
++
+     setModuleImports("main.js", {
+         Sample: {
+             Test: {
+@@ -60,3 +63,46 @@ const Godot = async (moduleConfig) => {
+     Module.callMain = exports.LibGodot.Entry.WebMain;
+     return Module;
+ };
++
++// .NET 11 多執行緒版的已知問題（dotnet/runtime#136492、#133984）：新版 Emscripten 不再設定 worker.loaded，
++// 且送給啟動中 Worker 的訊息會遺失，導致計時器與新執行緒卡死。這裡改看 worker.info.isLoaded，
++// 並把訊息暫存到 Worker 載入完成後再送出。.NET 修正後可移除。
++function patchThreadPool(Module, config) {
++    const pthread = Module.PThread;
++    if (!pthread?.getNewWorker || !pthread.allocateUnusedWorker || !pthread.loadWasmModuleToWorker) return;
++
++    const spares = Math.max(2, config?.pthreadPoolUnusedSize ?? 0);
++    const isReady = (worker) => worker.info?.isLoaded === true;
++    const allocate = () => {
++        const count = pthread.unusedWorkers.length;
++        const worker = pthread.allocateUnusedWorker() ?? pthread.unusedWorkers[count];
++        if (!pthread.unusedWorkers.includes(worker)) pthread.unusedWorkers.push(worker);
++        pthread.loadWasmModuleToWorker(worker);
++        return worker;
++    };
++    const holdUntilReady = (worker) => {
++        if (Object.prototype.hasOwnProperty.call(worker, 'postMessage')) return;
++        const held = [];
++        worker.postMessage = (...args) => held.push(args);
++        const release = () => {
++            if (!isReady(worker)) {
++                setTimeout(release, 10);
++                return;
++            }
++            delete worker.postMessage;
++            for (const args of held) worker.postMessage(...args);
++        };
++        setTimeout(release, 1);
++    };
++
++    pthread.getNewWorker = () => {
++        let worker = pthread.unusedWorkers.find(isReady);
++        if (!worker) {
++            worker = pthread.unusedWorkers[0] ?? allocate();
++            holdUntilReady(worker);
++        }
++        pthread.unusedWorkers.splice(pthread.unusedWorkers.indexOf(worker), 1);
++        while (pthread.unusedWorkers.length < spares) allocate();
++        return worker;
++    };
++}
