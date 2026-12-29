@@ -108,6 +108,12 @@ scons platform=web target=template_release library_type=static_library module_mo
 - 只有分頁不再凍結；Godot 主迴圈被同步工作占住時，畫面與依賴主迴圈的網路服務仍會停住。
 - .NET 的 WASM 多執行緒尚屬實驗功能，不受官方支援；更新 .NET 版本後需重測。
 
+### Worker 錯誤排查（2026-12-30）
+
+暗夜集會回報建立 Photon 房間時出現 `worker sent an error! undefined:undefined`。示範專案（Debug 與 Release）未能重現：一次開 30 至 120 個執行緒、同時多條 `ClientWebSocket`（含執行緒池呼叫）皆正常；約 300 個執行緒時分頁記憶體不足當掉，訊息不同。原因尚未確認。
+
+`GodotBrigde.js` 現在會在 Worker 出錯時另印 `[LibGodot] Worker 錯誤 #N`，含使用中與閒置的執行緒數。回報時請一併附上這幾行。此訊息尚未在實際出錯情境驗證過。
+
 ### 部署需求
 
 - 網頁本身需回應 `Cross-Origin-Opener-Policy: same-origin` 與 `Cross-Origin-Embedder-Policy: require-corp`（或 `credentialless`，Safari 不支援）。

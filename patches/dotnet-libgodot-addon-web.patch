@@ -1,5 +1,5 @@
 diff --git a/addons/DotNetLibGodot/DotNetLibGodotExport.cs b/addons/DotNetLibGodot/DotNetLibGodotExport.cs
-index 7efa231..e744fd1 100644
+index 7efa231..60d1ae0 100644
 --- a/addons/DotNetLibGodot/DotNetLibGodotExport.cs
 +++ b/addons/DotNetLibGodot/DotNetLibGodotExport.cs
 @@ -1,4 +1,4 @@
@@ -101,7 +101,7 @@ index 72db2d9..d444bdb 100644
              Godot.Bridge.ManagedCallbacks.Create(outManagedCallbacks);
  #if GODOT_WEB
 diff --git a/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets b/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
-index 80860af..66361f4 100644
+index 80860af..c5204cf 100644
 --- a/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
 +++ b/addons/DotNetLibGodot/platform/web/LibGodotPlatform.targets
 @@ -1,4 +1,4 @@
@@ -140,7 +140,7 @@ index 80860af..66361f4 100644
 +
 +
 diff --git a/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js b/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js
-index 1e41628..f28bd9c 100644
+index 1e41628..4b992a7 100644
 --- a/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js
 +++ b/addons/DotNetLibGodot/platform/web/default/GodotBrigde.js
 @@ -21,7 +21,8 @@ const Godot = async (moduleConfig) => {
@@ -162,7 +162,7 @@ index 1e41628..f28bd9c 100644
      setModuleImports("main.js", {
          Sample: {
              Test: {
-@@ -60,3 +63,46 @@ const Godot = async (moduleConfig) => {
+@@ -60,3 +63,62 @@ const Godot = async (moduleConfig) => {
      Module.callMain = exports.LibGodot.Entry.WebMain;
      return Module;
  };
@@ -176,10 +176,25 @@ index 1e41628..f28bd9c 100644
 +
 +    const spares = Math.max(2, config?.pthreadPoolUnusedSize ?? 0);
 +    const isReady = (worker) => worker.info?.isLoaded === true;
++    // Worker 出錯時 Emscripten 只印 undefined:undefined，這裡補上當下的執行緒數量方便判斷原因。
++    const watched = new WeakSet();
++    let failures = 0;
++    const watch = (worker) => {
++        if (watched.has(worker)) return;
++        watched.add(worker);
++        worker.addEventListener('error', (event) => {
++            if (++failures > 20) return;
++            console.error(`[LibGodot] Worker 錯誤 #${failures}：name=${worker.info?.workerNumber}` +
++                ` loaded=${isReady(worker)} 使用中=${Object.keys(pthread.pthreads).length}` +
++                ` 閒置=${pthread.unusedWorkers.length} isolated=${globalThis.crossOriginIsolated}` +
++                ` type=${event.constructor?.name} message=${event.message ?? '(無)'} file=${event.filename ?? '(無)'}`);
++        });
++    };
 +    const allocate = () => {
 +        const count = pthread.unusedWorkers.length;
 +        const worker = pthread.allocateUnusedWorker() ?? pthread.unusedWorkers[count];
 +        if (!pthread.unusedWorkers.includes(worker)) pthread.unusedWorkers.push(worker);
++        watch(worker);
 +        pthread.loadWasmModuleToWorker(worker);
 +        return worker;
 +    };
@@ -204,6 +219,7 @@ index 1e41628..f28bd9c 100644
 +            worker = pthread.unusedWorkers[0] ?? allocate();
 +            holdUntilReady(worker);
 +        }
++        watch(worker);
 +        pthread.unusedWorkers.splice(pthread.unusedWorkers.indexOf(worker), 1);
 +        while (pthread.unusedWorkers.length < spares) allocate();
 +        return worker;
