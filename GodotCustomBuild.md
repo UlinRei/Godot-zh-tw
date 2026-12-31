@@ -104,9 +104,9 @@ Python、SCons、Visual Studio C++、.NET SDK 及 Godot Windows 建置依賴必�
 - `Godot_mono_win64_console.exe`
 - `Fonts/`（由 `thirdparty/font_library/` 複製；字體庫變動時才需要重新同步）
 
-## 實驗：C# Web 匯出
+## C# Web 匯出（實驗功能）
 
-基於上游 draft PR #123930 的 LibGodot 流程，尚未併入 `main`；分支、工具鏈、外掛修補與注意事項見 `CSharpWebExport.md`，差異備份在 `patches/`。
+基於上游 draft PR 的 LibGodot 流程，引擎端修改自 `v4.8.0-zh-tw.2` 起併入 `upgrade/4.8`（尚未併入 `main`）。匯出仍需另備 .NET 11、Emscripten、外掛與 Web 靜態函式庫；工具鏈與注意事項見 `CSharpWebExport.md`。
 
 ## 驗證清單
 

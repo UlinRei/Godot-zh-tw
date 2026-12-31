@@ -1561,7 +1561,7 @@ void godotsharp_object_to_string(Object *p_ptr, godot_string *r_str) {
 			String("<" + p_ptr->get_class() + "#" + itos(p_ptr->get_instance_id()) + ">"));
 }
 
-void godotsharp_initialize_marshaling_information(size_t *r_ref_count_offset, size_t *r_capacity_offset, size_t *r_size_offset, size_t *r_data_offset) {
+void godotsharp_initialize_marshaling_information(uint64_t *r_ref_count_offset, uint64_t *r_capacity_offset, uint64_t *r_size_offset, uint64_t *r_data_offset) {
 	// Must be kept in sync with cowdata.h
 	// These are the definitions from cowdata.h that we must send out to managed land so that native interop struct (string/array/etc) alignment
 	// calculations match, since C# isn't aware of native alignments.

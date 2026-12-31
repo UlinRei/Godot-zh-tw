@@ -64,6 +64,8 @@ Error EditorExportPlatformWeb::_extract_template(const String &p_template, const
 		return ERR_FILE_CORRUPT;
 	}
 
+	Ref<DirAccess> dst_dir_da = DirAccess::open(p_dir);
+
 	do {
 		//get filename
 		unz_file_info info;
@@ -81,6 +83,14 @@ Error EditorExportPlatformWeb::_extract_template(const String &p_template, const
 		if (!pwa && (file == "godot.service.worker.js" || file == "godot.offline.html")) {
 			continue;
 		}
+
+		// Create missing directories.
+		String file_dir = file.get_base_dir();
+		if (!file_dir.is_empty() && !dst_dir_da->exists(file_dir)) {
+			Error err = dst_dir_da->make_dir_recursive(file_dir);
+			ERR_CONTINUE_MSG(err != OK, vformat("Cannot create directory '%s'.", file_dir));
+		}
+
 		Vector<uint8_t> data;
 		data.resize(info.uncompressed_size);
 
@@ -463,7 +473,7 @@ bool EditorExportPlatformWeb::has_valid_export_configuration(const Ref<EditorExp
 #ifdef MODULE_MONO_ENABLED
 	// Mono 編輯器只在專案實際含有 C# 腳本時才拒絕匯出 Web；沒有 C# 腳本的專案照常匯出。
 	String csharp_script;
-	if (_find_csharp_script("res://", csharp_script)) {
+	if (!p_preset->get_project_setting("dotnet/project/ignore_not_supported_export_error").operator bool() && _find_csharp_script("res://", csharp_script)) {
 		// Don't check for additional errors, as this particular error cannot be resolved.
 		r_error += TTR("Exporting to Web is currently not supported in Godot 4 when using C#/.NET. Use Godot 3 to target Web with C#/Mono instead.") + "\n";
 		r_error += vformat(TTR("This project contains a C# script: %s"), csharp_script) + "\n";
@@ -896,18 +906,9 @@ Error EditorExportPlatformWeb::_export_project(const Ref<EditorExportPreset> &p_
 	Error err = export_project(p_preset, true, basepath + ".html", p_debug_flags);
 	if (err != OK) {
 		// Export generates several files, clean them up on failure.
-		DirAccess::remove_file_or_error(basepath + ".html");
-		DirAccess::remove_file_or_error(basepath + ".offline.html");
-		DirAccess::remove_file_or_error(basepath + ".js");
-		DirAccess::remove_file_or_error(basepath + ".audio.worklet.js");
-		DirAccess::remove_file_or_error(basepath + ".audio.position.worklet.js");
-		DirAccess::remove_file_or_error(basepath + ".service.worker.js");
-		DirAccess::remove_file_or_error(basepath + ".pck");
-		DirAccess::remove_file_or_error(basepath + ".png");
-		DirAccess::remove_file_or_error(basepath + ".side.wasm");
-		DirAccess::remove_file_or_error(basepath + ".wasm");
-		DirAccess::remove_file_or_error(basepath + ".icon.png");
-		DirAccess::remove_file_or_error(basepath + ".apple-touch-icon.png");
+		Ref<DirAccess> dest_da = DirAccess::open(dest);
+		ERR_FAIL_COND_V(dest_da.is_null(), err);
+		ERR_FAIL_COND_V_MSG(dest_da->erase_contents_recursive() != OK, err, "Failed to delete temporary files.");
 	}
 	return err;
 }

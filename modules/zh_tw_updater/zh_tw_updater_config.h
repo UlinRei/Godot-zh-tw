@@ -39,7 +39,7 @@
 
 // 此建置對應的發行標籤；發行新版時更新。格式：v<主>.<次>.<修>-zh-tw.<序號>。
 #ifndef ZH_TW_UPDATER_CURRENT_TAG
-#define ZH_TW_UPDATER_CURRENT_TAG "v4.8.0-zh-tw.1"
+#define ZH_TW_UPDATER_CURRENT_TAG "v4.8.0-zh-tw.2"
 #endif
 
 // 各平台發行資產檔名。

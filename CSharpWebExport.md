@@ -8,7 +8,7 @@
 
 ## 引擎端
 
-- 分支：`upgrade/4.8-csharp-web`（本機，worktree 為 `Godot-web-48`），目前提交 `4a4597fcb9`，基於 `upgrade/4.8` 的 `cd43399771`。
+- 引擎修改：自 `v4.8.0-zh-tw.2` 起併入 `upgrade/4.8`（原本機實驗分支 `upgrade/4.8-csharp-web` 的壓合）。匯出腳本預設仍使用 `Godot-web-48` 的編輯器，改用其他建置時以 `-EditorPath` 指定。
 - 差異備份：`patches/engine-csharp-web-4.8.patch`（`git diff cd43399771 4a4597fcb9`）。
 - 內容：套用上游 PR #123842、#123251、#123311、#121502、#123911、#123930，手動解決與 4.8 的衝突（`platform/web/SCsub`、`detect.py`、`web_libgodot.cpp`、`export_plugin.cpp`、`gd_mono.cpp`、`csharp_script.cpp`）。#123922 未套用。
 - 額外修正：`godotsharp_initialize_marshaling_information` 的輸出參數由 `size_t*` 改為 `uint64_t*`（wasm32 上 `size_t` 為 32 位元，C# 端以 `ulong` 讀取）。
