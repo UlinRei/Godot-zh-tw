@@ -1009,15 +1009,6 @@ void OS_LinuxBSD::process_events() {
 #endif
 }
 
-void OS_LinuxBSD::process_events() {
-	DisplayServer::get_singleton()->process_events(); // get rid of pending events
-#ifdef SDL_ENABLED
-	if (joypad_sdl) {
-		joypad_sdl->process_events();
-	}
-#endif
-}
-
 void OS_LinuxBSD::disable_crash_handler() {
 	crash_handler.disable();
 }
