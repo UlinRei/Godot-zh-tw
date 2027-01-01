@@ -158,6 +158,27 @@ foreach ($name in ".godot", ".git", ".vs", ".idea", "bin", "obj") {
 }
 Invoke-Mirror $ProjectPath $workProject $excluded
 
+# 缺少方案檔時 Godot 只會逐檔印出錯誤、仍回傳成功，需事先擋下。
+# 在複本中檢查，solution_directory 指到專案外時才抓得到。
+$solutionSetting = [regex]::Match($projectText, '(?m)^project/solution_directory="([^"]*)"').Groups[1].Value -replace '^res://', ''
+$solutionDir = [IO.Path]::GetFullPath([IO.Path]::Combine($workProject, $solutionSetting))
+$workCsproj = Join-Path $workProject "$assemblyName.csproj"
+$hasSolution = Test-Path -LiteralPath (Join-Path $solutionDir "$assemblyName.sln")
+if (-not $hasSolution -and (Test-Path -LiteralPath $solutionDir)) {
+    foreach ($solution in Get-ChildItem -LiteralPath $solutionDir -File | Where-Object { $_.Extension -in ".sln", ".slnx" }) {
+        foreach ($match in [regex]::Matches([IO.File]::ReadAllText($solution.FullName), '"([^"]+\.csproj)"')) {
+            if ([IO.Path]::GetFullPath([IO.Path]::Combine($solutionDir, $match.Groups[1].Value)) -eq $workCsproj) { $hasSolution = $true }
+        }
+    }
+}
+if (-not $hasSolution) {
+    $expected = [IO.Path]::GetFullPath([IO.Path]::Combine($ProjectPath, $solutionSetting))
+    throw ("找不到包含 $assemblyName.csproj 的方案檔（.sln 或 .slnx）：$expected`n" +
+        "請在 Godot 編輯器以「專案 > 工具 > C#」建立 C# solution，或執行：`n" +
+        "  dotnet new sln --format sln -n $assemblyName -o `"$expected`"`n" +
+        "  dotnet sln `"$(Join-Path $expected "$assemblyName.sln")`" add `"$(Join-Path $ProjectPath "$assemblyName.csproj")`"")
+}
+
 $workAddon = Join-Path $workProject "addons\DotNetLibGodot"
 Invoke-Mirror $AddonPath $workAddon @((Join-Path $AddonPath "template"), (Join-Path $workAddon "template"))
 New-Item -ItemType Directory -Force (Join-Path $workAddon "template") | Out-Null
