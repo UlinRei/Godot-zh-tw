@@ -73,7 +73,7 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir ./bin -
 
 腳本把專案複製到 `%TEMP%\godot-csharp-web`，外掛、`.csproj`（改為 `net11.0`）、`nuget.config`、`global.json` 與匯出預設只寫入複本。原專案只會多出輸出資料夾；輸出在專案內時會附上 `.gdignore`。指向專案資料夾外的 `ProjectReference` 不支援。
 
-專案必須有包含該 `.csproj` 的 `.sln` 或 `.slnx`（位置依 `dotnet/project/solution_directory`，預設為專案根目錄）。缺少時 Godot 只會逐檔印出「no solution file」錯誤、仍回傳成功，因此腳本在建置前就停下（2026-12-31 以示範專案驗證：無方案檔、檔名不同但有引用、未引用三種情況）。
+專案必須有包含該 `.csproj` 的 `.sln` 或 `.slnx`（位置依 `dotnet/project/solution_directory`，預設為專案根目錄）。缺少時 Godot 只會逐檔印出「no solution file」錯誤、仍回傳成功，因此腳本在建置前就停下（2027-01-01 以示範專案驗證：無方案檔、檔名不同但有引用、未引用三種情況）。
 
 複本另外會做兩項調整：啟用 `JsonSerializerIsReflectionEnabledByDefault`（專案自行指定時以專案為準），並移除所有 `.gdextension`（Web 版未啟用 GDExtension）。
 
